@@ -57,6 +57,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [returnTabAfterLogin, setReturnTabAfterLogin] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     try {
       return localStorage.getItem('nandas_mart_logged_in') === 'true';
@@ -439,6 +440,10 @@ export default function App() {
         phone: payload.phone || (!idStr.includes('@') && idStr ? idStr : p.phone),
         avatar: payload.avatar || p.avatar,
       }));
+      if (returnTabAfterLogin) {
+        setActiveTab(returnTabAfterLogin);
+        setReturnTabAfterLogin(null);
+      }
       showToast(`Welcome, ${payload.name || 'to Nandas Mart'}!`);
       return;
     }
@@ -452,6 +457,10 @@ export default function App() {
       setProfile((p) => ({ ...p, email: identifier }));
     } else if (identifier) {
       setProfile((p) => ({ ...p, phone: identifier }));
+    }
+    if (returnTabAfterLogin) {
+      setActiveTab(returnTabAfterLogin);
+      setReturnTabAfterLogin(null);
     }
     showToast('Logged in successfully!');
   };
@@ -665,15 +674,6 @@ export default function App() {
     return <SplashScreen fadingOut={splashState === 'fading'} />;
   }
 
-  if (!isLoggedIn && !isAdminMode) {
-    return (
-      <div className="app-shell app-shell-login">
-        <LoginView onLogin={handleLogin} onShowToast={showToast} />
-        {toast && <div className="toast-banner">{toast}</div>}
-      </div>
-    );
-  }
-
   return (
     <div className="app-shell">
 
@@ -834,40 +834,50 @@ export default function App() {
             )}
 
             {activeTab === 'checkout' && (
-              <CheckoutView
-                items={cart}
-                addresses={addresses}
-                selectedAddressId={defaultAddressId}
-                onSelectAddress={(id) => {
-                  setDefaultAddressId(id);
-                  const found = addresses.find((a) => a.id === id);
-                  if (found) setLocation(found.address);
-                }}
-                onUpdateQty={(id, delta) => {
-                  setCart((prev) =>
-                    prev.map((item) =>
-                      item.id === id ? { ...item, qty: Math.max(1, item.qty + delta) } : item
-                    )
-                  );
-                }}
-                onRemoveItem={(id) => {
-                  setCart((prev) => prev.filter((item) => item.id !== id));
-                }}
-                onAddMoreItems={() => handleNavigate('shop')}
-                onManageAddresses={() => handleNavigate('addresses')}
-                onPlaceOrder={({ totalPayable, paymentMethod }) => {
-                  const orderId = commitOrderAfterPayment(cart, totalPayable, {
-                    payment_id: `NM-PAY-${Date.now().toString().slice(-6)}`,
-                    method: paymentMethod || 'COD / UPI',
-                  });
-                  setCart([]);
-                  showToast(`Order #${orderId} placed successfully!`);
-                  return orderId;
-                }}
-                onBack={() => handleNavigate('home')}
-                onViewOrders={() => handleNavigate('home')}
-                onShowToast={showToast}
-              />
+              isLoggedIn ? (
+                <CheckoutView
+                  items={cart}
+                  addresses={addresses}
+                  selectedAddressId={defaultAddressId}
+                  onSelectAddress={(id) => {
+                    setDefaultAddressId(id);
+                    const found = addresses.find((a) => a.id === id);
+                    if (found) setLocation(found.address);
+                  }}
+                  onUpdateQty={(id, delta) => {
+                    setCart((prev) =>
+                      prev.map((item) =>
+                        item.id === id ? { ...item, qty: Math.max(1, item.qty + delta) } : item
+                      )
+                    );
+                  }}
+                  onRemoveItem={(id) => {
+                    setCart((prev) => prev.filter((item) => item.id !== id));
+                  }}
+                  onAddMoreItems={() => handleNavigate('shop')}
+                  onManageAddresses={() => handleNavigate('addresses')}
+                  onPlaceOrder={({ totalPayable, paymentMethod }) => {
+                    const orderId = commitOrderAfterPayment(cart, totalPayable, {
+                      payment_id: `NM-PAY-${Date.now().toString().slice(-6)}`,
+                      method: paymentMethod || 'COD / UPI',
+                    });
+                    setCart([]);
+                    showToast(`Order #${orderId} placed successfully!`);
+                    return orderId;
+                  }}
+                  onBack={() => handleNavigate('home')}
+                  onViewOrders={() => handleNavigate('home')}
+                  onShowToast={showToast}
+                />
+              ) : (
+                <LoginView
+                  onLogin={(payload) => {
+                    setReturnTabAfterLogin('checkout');
+                    handleLogin(payload);
+                  }}
+                  onShowToast={showToast}
+                />
+              )
             )}
           </>
         )}

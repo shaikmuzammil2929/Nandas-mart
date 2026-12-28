@@ -193,10 +193,18 @@ export default function HomeView({
               className="quick-cat-card nm-home-cat-card"
               onClick={() => onSelectCategory(cat.id)}
             >
+              <span className="nm-home-corner-leaf" aria-hidden="true">
+                <Leaf size={10} color="#39A900" fill="#39A900" />
+              </span>
               <div className="quick-cat-img-box">
                 <img src={cat.image} alt={cat.title.replace(/\n/g, ' ')} className="quick-cat-img" />
               </div>
-              <span className="quick-cat-label nm-home-cat-bar">{cat.title.replace(/\n/g, ' ')}</span>
+              <div className="nm-home-wave-footer">
+                <svg className="nm-home-wave-svg" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,11 Q35,0 72,7 T120,4 L120,14 L0,14 Z" fill="#880E1F" />
+                </svg>
+                <span className="quick-cat-label nm-home-cat-bar">{cat.title.replace(/\n/g, ' ')}</span>
+              </div>
             </button>
           ))}
           <button
@@ -206,7 +214,12 @@ export default function HomeView({
             <div className="quick-cat-img-box quick-cat-all-box">
               <LayoutGrid size={24} color="#1B8A2F" strokeWidth={2.2} />
             </div>
-            <span className="quick-cat-label nm-home-cat-bar">All Categories</span>
+            <div className="nm-home-wave-footer">
+              <svg className="nm-home-wave-svg" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,11 Q35,0 72,7 T120,4 L120,14 L0,14 Z" fill="#880E1F" />
+              </svg>
+              <span className="quick-cat-label nm-home-cat-bar">All Categories</span>
+            </div>
           </button>
         </div>
       </section>
