@@ -38,15 +38,15 @@ export const AVAILABLE_COUPONS = [
 ];
 
 export const ALL_CATEGORIES = [
-  { id: 'fertilizers', title: 'Fertilizers', image: '/images/cat-fertilizers.png', icon: 'wheat' },
-  { id: 'pesticides', title: 'Pesticides', image: '/images/cat-pesticides.png', icon: 'droplet' },
-  { id: 'soil-health', title: 'Soil &\nPlant Health', image: '/images/cat-soil-health.png', icon: 'leaf' },
-  { id: 'seeds', title: 'Crop Seeds', image: '/images/cat-seeds.png', icon: 'grains' },
-  { id: 'nutrition', title: 'Plant\nNutrition', image: '/images/cat-nutrition.png', icon: 'jar' },
-  { id: 'crop-care', title: 'Crop Care', image: '/images/cat-crop-care.png', icon: 'leaf' },
-  { id: 'irrigation', title: 'Irrigation\nSolutions', image: '/images/cat-irrigation.png', icon: 'droplet' },
-  { id: 'tools', title: 'Farm Tools\n& Equipment', image: '/images/cat-tools.png', icon: 'utensils' },
-  { id: 'infrastructure', title: 'Farm\nInfrastructure', image: '/images/cat-infrastructure.png', icon: 'milk' },
+  { id: 'fertilizers', title: 'Fertilizers', image: '/images/categories/fertilizers.png', icon: 'wheat' },
+  { id: 'pesticides', title: 'Pesticides', image: '/images/categories/pesticides.png', icon: 'droplet' },
+  { id: 'soil-health', title: 'Soil &\nPlant Health', image: '/images/categories/soil-plant-health.png', icon: 'leaf' },
+  { id: 'seeds', title: 'Crop Seeds', image: '/images/categories/crop-seeds.png', icon: 'grains' },
+  { id: 'nutrition', title: 'Plant\nNutrition', image: '/images/categories/plant-nutrition.png', icon: 'jar' },
+  { id: 'crop-care', title: 'Crop Care', image: '/images/categories/crop-care.png', icon: 'leaf' },
+  { id: 'irrigation', title: 'Irrigation\nSolutions', image: '/images/categories/irrigation-solutions.png', icon: 'droplet' },
+  { id: 'tools', title: 'Farm Tools\n& Equipment', image: '/images/categories/farm-tools.png', icon: 'utensils' },
+  { id: 'infrastructure', title: 'Farm\nInfrastructure', image: '/images/categories/farm-infrastructure.png', icon: 'milk' },
 ];
 
 export const SHOP_TOP_CATEGORIES = [

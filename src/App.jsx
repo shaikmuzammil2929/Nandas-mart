@@ -39,6 +39,7 @@ import ContactView from './components/ContactView';
 import AddressView from './components/AddressView';
 import SupportView from './components/SupportView';
 import AdminPanel from './components/AdminPanel';
+import CheckoutView from './components/CheckoutView';
 import CateringView, { DEFAULT_CATERING_MENU } from './components/CateringView';
 import { openRazorpayPayment } from './utils/integrations';
 import {
@@ -87,7 +88,7 @@ export default function App() {
   ]);
   const [products, setProducts] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v3_products');
+      const saved = localStorage.getItem('nandas_mart_v4_products');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : PRODUCTS;
     } catch {
@@ -96,7 +97,7 @@ export default function App() {
   });
   const [categories, setCategories] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v3_categories');
+      const saved = localStorage.getItem('nandas_mart_v4_categories');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : ALL_CATEGORIES;
     } catch {
@@ -105,7 +106,7 @@ export default function App() {
   });
   const [orders, setOrders] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v3_orders');
+      const saved = localStorage.getItem('nandas_mart_v4_orders');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ORDERS;
     } catch {
@@ -619,9 +620,9 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('nandas_mart_v3_products', JSON.stringify(products));
-      localStorage.setItem('nandas_mart_v3_categories', JSON.stringify(categories));
-      localStorage.setItem('nandas_mart_v3_orders', JSON.stringify(orders));
+      localStorage.setItem('nandas_mart_v4_products', JSON.stringify(products));
+      localStorage.setItem('nandas_mart_v4_categories', JSON.stringify(categories));
+      localStorage.setItem('nandas_mart_v4_orders', JSON.stringify(orders));
       localStorage.setItem('nandas_mart_customers', JSON.stringify(customers));
       localStorage.setItem('nandas_mart_payments', JSON.stringify(payments));
     } catch { /* ignore */ }
@@ -828,6 +829,43 @@ export default function App() {
                 onRaiseTicket={handleRaiseTicket}
                 onBack={() => handleNavigate('home')}
                 onOpenOrders={() => handleNavigate('orders')}
+                onShowToast={showToast}
+              />
+            )}
+
+            {activeTab === 'checkout' && (
+              <CheckoutView
+                items={cart}
+                addresses={addresses}
+                selectedAddressId={defaultAddressId}
+                onSelectAddress={(id) => {
+                  setDefaultAddressId(id);
+                  const found = addresses.find((a) => a.id === id);
+                  if (found) setLocation(found.address);
+                }}
+                onUpdateQty={(id, delta) => {
+                  setCart((prev) =>
+                    prev.map((item) =>
+                      item.id === id ? { ...item, qty: Math.max(1, item.qty + delta) } : item
+                    )
+                  );
+                }}
+                onRemoveItem={(id) => {
+                  setCart((prev) => prev.filter((item) => item.id !== id));
+                }}
+                onAddMoreItems={() => handleNavigate('shop')}
+                onManageAddresses={() => handleNavigate('addresses')}
+                onPlaceOrder={({ totalPayable, paymentMethod }) => {
+                  const orderId = commitOrderAfterPayment(cart, totalPayable, {
+                    payment_id: `NM-PAY-${Date.now().toString().slice(-6)}`,
+                    method: paymentMethod || 'COD / UPI',
+                  });
+                  setCart([]);
+                  showToast(`Order #${orderId} placed successfully!`);
+                  return orderId;
+                }}
+                onBack={() => handleNavigate('shop')}
+                onViewOrders={() => handleNavigate('orders')}
                 onShowToast={showToast}
               />
             )}
@@ -1038,9 +1076,12 @@ export default function App() {
                     <button
                       className="add-cart-btn"
                       style={{ marginTop: 6, padding: '10px 14px', fontSize: 13.5 }}
-                      onClick={handlePlaceCartOrder}
+                      onClick={() => {
+                        setModal(null);
+                        handleNavigate('checkout');
+                      }}
                     >
-                      {isLoggedIn ? 'Place Order' : 'Login to Order'} &bull; ₹{cart.reduce((s, i) => s + i.price * i.qty, 0)}
+                      Proceed to Checkout &rarr; &bull; ₹{cart.reduce((s, i) => s + i.price * i.qty, 0)}
                     </button>
                   </div>
                 )}
