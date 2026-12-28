@@ -493,7 +493,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'What payment methods are accepted?',
-    a: 'We accept UPI, Cards, NetBanking via Razorpay, as well as Cash on Delivery (COD) for eligible orders.',
+    a: 'We accept Cash on Delivery (COD), UPI, and Farm Account payments for all agri-input orders.',
   },
 ];
 

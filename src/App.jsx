@@ -40,7 +40,7 @@ import AddressView from './components/AddressView';
 import SupportView from './components/SupportView';
 import AdminPanel from './components/AdminPanel';
 import CateringView, { DEFAULT_CATERING_MENU } from './components/CateringView';
-import { openRazorpayPayment } from './utils/integrations';
+import { openCOD / UPIPayment } from './utils/integrations';
 import {
   ALL_CATEGORIES,
   AVAILABLE_COUPONS,
@@ -468,7 +468,7 @@ export default function App() {
       hour: '2-digit',
       minute: '2-digit',
     });
-    const payId = rzpRes?.razorpay_payment_id || `pay_test_${Date.now()}`;
+    const payId = rzpRes?.COD / UPI_payment_id || `pay_test_${Date.now()}`;
     const newOrder = {
       id: orderId,
       customer: profile.name || 'Customer',
@@ -477,8 +477,8 @@ export default function App() {
       location,
       date: nowStr,
       status: 'Pending',
-      payment: 'Razorpay (Test)',
-      razorpayPaymentId: payId,
+      payment: 'COD / UPI',
+      COD / UPIPaymentId: payId,
       amount: totalPayable,
       items: itemsList.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, image: i.image })),
       mainImage: itemsList[0]?.image || '/images/prod-brown-rice.jpg',
@@ -496,11 +496,11 @@ export default function App() {
       txnId: payId,
       customer: profile.name || 'Customer',
       amount: totalPayable,
-      method: 'Razorpay (Test)',
+      method: 'COD / UPI',
       status: 'Paid',
       date: nowStr,
       title: `TXN ${payId} • ₹${totalPayable}`,
-      subtitle: `Razorpay • Paid • #${orderId}`,
+      subtitle: `COD / UPI • Paid • #${orderId}`,
       image: itemsList[0]?.image || '/images/prod-brown-rice.jpg',
     };
     setPayments((prev) => [newPayment, ...prev]);
@@ -547,7 +547,7 @@ export default function App() {
       return;
     }
     const totalPayable = product.price * qty;
-    openRazorpayPayment({
+    openCOD / UPIPayment({
       amount: totalPayable,
       customerName: profile.name,
       customerEmail: profile.email,
@@ -573,7 +573,7 @@ export default function App() {
       return;
     }
     const totalPayable = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    openRazorpayPayment({
+    openCOD / UPIPayment({
       amount: totalPayable,
       customerName: profile.name,
       customerEmail: profile.email,

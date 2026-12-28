@@ -1033,9 +1033,9 @@ export default function AdminPanel({
                         : x
                     )
                   );
-                  onShowToast(`Shiprocket shipment ${res.shipmentId} created!`);
+                  onShowToast(`Nandas Dispatch ${res.shipmentId} created!`);
                 } else {
-                  onShowToast(`Shiprocket: ${res.error}`);
+                  onShowToast(`Dispatch: ${res.error}`);
                 }
               }}
             />

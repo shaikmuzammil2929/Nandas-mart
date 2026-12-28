@@ -2539,7 +2539,7 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
       itemThumbs: itemThumbs.slice(0, 3),
       extraCount: Math.max(0, itemThumbs.length - 3),
       amount: numericAmount,
-      payment: o.payment || 'Razorpay',
+      payment: o.payment || 'COD / UPI',
       location: o.location || 'Hyderabad',
       date: o.date || 'Just now',
       status: o.status || 'Processing',
@@ -2580,7 +2580,7 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
     <div className="adms-wrap">
       <HeroBanner
         title="Orders Management"
-        subtitle="Track, manage, ship with Shiprocket, and process live customer orders."
+        subtitle="Track, manage, dispatch order, and process live customer orders."
       />
 
       <div className="adms-kpi6">
@@ -2705,7 +2705,7 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
                   <strong>#{o.id}</strong>
                   {o.shiprocketId && (
                     <div style={{ fontSize: 10.5, color: '#2f6915', fontWeight: 700 }}>
-                      SR: {o.shiprocketId}
+                      Dispatch: {o.shiprocketId}
                     </div>
                   )}
                 </td>
@@ -2752,11 +2752,11 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
                           'Order ID': `#${o.id}`,
                           Customer: `${o.customer} (${o.phone})`,
                           Amount: `₹${o.amount.toLocaleString('en-IN')}.00`,
-                          Payment: `${o.payment}${o.razorpayPaymentId ? ` (${o.razorpayPaymentId})` : ''}`,
+                          Payment: `${o.payment}${o.COD / UPIPaymentId ? ` (${o.COD / UPIPaymentId})` : ''}`,
                           Location: o.location,
                           Date: o.date,
                           Status: o.status,
-                          Shiprocket: o.shiprocketId || 'Not created yet',
+                          Dispatch: o.shiprocketId || 'Not created yet',
                         })
                       }
                     >
@@ -2765,8 +2765,8 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
                     <button
                       type="button"
                       className="adms-act copy"
-                      aria-label="Ship with Shiprocket"
-                      title="Create Shiprocket Shipment"
+                      aria-label="dispatch order"
+                      title="Create Dispatch"
                       onClick={() => onShipOrder?.(o)}
                     >
                       <Truck size={13} />
@@ -2832,7 +2832,7 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
             </div>
             <div className="adms-mcard-foot">
               <span style={{ fontSize: 11.5, color: '#6b7265' }}>
-                {o.shiprocketId ? `Shiprocket: ${o.shiprocketId}` : 'Tap truck to ship'}
+                {o.shiprocketId ? `Dispatch: ${o.shiprocketId}` : 'Tap truck to ship'}
               </span>
               <div className="adms-icon-acts">
                 <button
@@ -2847,13 +2847,13 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
                       Location: o.location,
                       Date: o.date,
                       Status: o.status,
-                      Shiprocket: o.shiprocketId || 'Not created yet',
+                      Dispatch: o.shiprocketId || 'Not created yet',
                     })
                   }
                 >
                   <Eye size={13} />
                 </button>
-                <button type="button" className="adms-act copy" onClick={() => onShipOrder?.(o)} aria-label="Ship with Shiprocket">
+                <button type="button" className="adms-act copy" onClick={() => onShipOrder?.(o)} aria-label="dispatch order">
                   <Truck size={13} />
                 </button>
                 <button type="button" className="adms-act edit" onClick={() => onCycleOrderStatus?.(o.id)}>
