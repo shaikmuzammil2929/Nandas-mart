@@ -161,20 +161,7 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* 2. Search Bar (NO mic icon as requested!) */}
-      <div className="home-search-wrap">
-        <button
-          type="button"
-          className="home-search-bar"
-          onClick={onOpenSearch}
-          aria-label="Search fertilizers, pesticides, seeds, tools"
-        >
-          <Search size={18} color="#374151" />
-          <span>Search for fertilizers, pesticides, seeds, tools &amp; more...</span>
-        </button>
-      </div>
-
-      {/* 3. Shop by Categories matching image copy 24.png */}
+      {/* 2. Shop by Categories matching image copy 24.png */}
       <section className="section-block">
         <div className="nm-shop-sec-divider" style={{ paddingLeft: 0, paddingRight: 0 }}>
           <span className="line" />
