@@ -82,9 +82,10 @@ export default function CheckoutView({
       paymentMethod,
     };
     const createdId = onPlaceOrder(summary);
+    if (!createdId) return;
     setConfirmedOrder({
       ...summary,
-      orderId: createdId || fallbackOrderId,
+      orderId: createdId,
     });
     document.querySelector('.main-content')?.scrollTo({ top: 0, behavior: 'smooth' });
   };

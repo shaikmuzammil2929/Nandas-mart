@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Lock, Mail, Eye, EyeOff, ArrowRight, Sprout } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, ArrowRight, Sprout, ArrowLeft } from 'lucide-react';
 
 const GOOGLE_CLIENT_ID =
   '144311201722-qoeq8b21imkgt5m5i817g2dnd18sigql.apps.googleusercontent.com';
@@ -20,7 +20,7 @@ function decodeJwtPayload(token) {
   }
 }
 
-export default function LoginView({ onLogin, onShowToast }) {
+export default function LoginView({ onLogin, onBack, onShowToast }) {
   const [isPasswordLogin, setIsPasswordLogin] = useState(true);
   const [email, setEmail] = useState('farmer@nandasmart.in');
   const [password, setPassword] = useState('Nandas@123');
@@ -119,6 +119,16 @@ export default function LoginView({ onLogin, onShowToast }) {
     <div className="nm-login-screen">
       {/* Top Header Section (~32% height) */}
       <div className="nm-login-header">
+        {onBack && (
+          <button
+            type="button"
+            className="nm-login-back-btn"
+            onClick={onBack}
+            aria-label="Back to Home"
+          >
+            <ArrowLeft size={18} />
+          </button>
+        )}
         <img
           src="/images/login-header.png"
           alt="Nandas Mart — Agri Products | Soil & Plant Health | Farm Solutions"
