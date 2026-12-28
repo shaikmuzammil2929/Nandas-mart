@@ -3,16 +3,16 @@ import { PRODUCTS, SHOP_SUB_FILTERS, SHOP_TOP_CATEGORIES } from '../data/mockDat
 import ProductCard from './ProductCard';
 
 const CATEGORY_THUMBS = {
-  all: '/images/hero-bg.png',
-  fertilizers: '/images/cat-fertilizers.png',
-  pesticides: '/images/cat-pesticides.png',
-  'soil-health': '/images/cat-soil-health.png',
-  seeds: '/images/cat-seeds.png',
-  nutrition: '/images/cat-nutrition.png',
-  'crop-care': '/images/cat-crop-care.png',
-  irrigation: '/images/cat-irrigation.png',
-  tools: '/images/cat-tools.png',
-  infrastructure: '/images/cat-infrastructure.png',
+  all: '/images/hero-slide-1.png',
+  fertilizers: '/images/categories/fertilizers.png',
+  pesticides: '/images/categories/pesticides.png',
+  'soil-health': '/images/categories/soil-plant-health.png',
+  seeds: '/images/categories/crop-seeds.png',
+  nutrition: '/images/categories/plant-nutrition.png',
+  'crop-care': '/images/categories/crop-care.png',
+  irrigation: '/images/categories/irrigation-solutions.png',
+  tools: '/images/categories/farm-tools.png',
+  infrastructure: '/images/categories/farm-infrastructure.png',
 };
 
 const SUBFILTER_THUMBS = {
