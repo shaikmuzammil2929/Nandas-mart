@@ -260,7 +260,7 @@ export const PRODUCTS = [
     popularRank: 7,
     rating: 4.7,
     reviewCount: 380,
-    image: '/images/cat-nutrition.png',
+    image: '/images/categories/plant-nutrition.png',
     description:
       'Seaweed extract + amino acid bio-stimulant for flowering boost, reduced flower drop, and higher fruit set in vegetables, cotton, and orchards.',
     nutrition: [
@@ -290,7 +290,7 @@ export const PRODUCTS = [
     popularRank: 8,
     rating: 4.6,
     reviewCount: 295,
-    image: '/images/cat-crop-care.png',
+    image: '/images/categories/crop-care.png',
     description:
       'Cold-pressed Azadirachtin 1500 PPM botanical crop care spray for organic pest & fungal prevention without harming soil microbes.',
     nutrition: [

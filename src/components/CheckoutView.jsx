@@ -86,6 +86,10 @@ export default function CheckoutView({
       ...summary,
       orderId: createdId || fallbackOrderId,
     });
+    document.querySelector('.main-content')?.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      onViewOrders?.();
+    }, 2200);
   };
 
   if (confirmedOrder) {
@@ -108,7 +112,7 @@ export default function CheckoutView({
           </div>
           <div className="about-cta-row" style={{ marginTop: 14 }}>
             <button type="button" className="add-cart-btn" onClick={onViewOrders}>
-              View My Orders
+              Go to Home
             </button>
             <button type="button" className="pd-buy-btn" onClick={onBack}>
               Continue Shopping

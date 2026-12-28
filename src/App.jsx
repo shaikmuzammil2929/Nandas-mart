@@ -88,7 +88,7 @@ export default function App() {
   ]);
   const [products, setProducts] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v4_products');
+      const saved = localStorage.getItem('nandas_mart_v5_products');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : PRODUCTS;
     } catch {
@@ -97,7 +97,7 @@ export default function App() {
   });
   const [categories, setCategories] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v4_categories');
+      const saved = localStorage.getItem('nandas_mart_v5_categories');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : ALL_CATEGORIES;
     } catch {
@@ -106,7 +106,7 @@ export default function App() {
   });
   const [orders, setOrders] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v4_orders');
+      const saved = localStorage.getItem('nandas_mart_v5_orders');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ORDERS;
     } catch {
@@ -620,9 +620,9 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('nandas_mart_v4_products', JSON.stringify(products));
-      localStorage.setItem('nandas_mart_v4_categories', JSON.stringify(categories));
-      localStorage.setItem('nandas_mart_v4_orders', JSON.stringify(orders));
+      localStorage.setItem('nandas_mart_v5_products', JSON.stringify(products));
+      localStorage.setItem('nandas_mart_v5_categories', JSON.stringify(categories));
+      localStorage.setItem('nandas_mart_v5_orders', JSON.stringify(orders));
       localStorage.setItem('nandas_mart_customers', JSON.stringify(customers));
       localStorage.setItem('nandas_mart_payments', JSON.stringify(payments));
     } catch { /* ignore */ }
@@ -864,8 +864,8 @@ export default function App() {
                   showToast(`Order #${orderId} placed successfully!`);
                   return orderId;
                 }}
-                onBack={() => handleNavigate('shop')}
-                onViewOrders={() => handleNavigate('orders')}
+                onBack={() => handleNavigate('home')}
+                onViewOrders={() => handleNavigate('home')}
                 onShowToast={showToast}
               />
             )}
