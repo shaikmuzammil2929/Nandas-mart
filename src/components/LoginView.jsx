@@ -269,11 +269,8 @@ export default function LoginView({ onLogin, onShowToast }) {
           </button>
         </div>
 
-        {/* Footer with saplings */}
+        {/* Footer with soil mounds & saplings matching image copy 4.png */}
         <div className="nm-login-footer">
-          <div className="nm-sapling left" aria-hidden="true">
-            <Sprout size={26} color="#1B8A2F" />
-          </div>
           <div className="nm-footer-center">
             <div className="nm-new-text">New to Nandas Mart?</div>
             <button
@@ -283,9 +280,6 @@ export default function LoginView({ onLogin, onShowToast }) {
             >
               Create Account
             </button>
-          </div>
-          <div className="nm-sapling right" aria-hidden="true">
-            <Sprout size={26} color="#1B8A2F" />
           </div>
         </div>
       </div>
