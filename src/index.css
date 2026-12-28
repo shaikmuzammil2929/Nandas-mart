@@ -5922,3 +5922,28 @@ html, body {
 .contact-form-card h2 {
   color: #880E1F !important;
 }
+
+
+/* ============================================================
+   V10 FIX: FULL-WIDTH SEAMLESS HERO + TRUE FAR-LEFT ALIGNMENT
+   ============================================================ */
+
+.hero-banner {
+  margin: 4px 0 0 !important;
+  border-radius: 0 !important;
+  width: 100% !important;
+  border-left: none !important;
+  border-right: none !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  padding: 16px 14px 32px 16px !important;
+  box-shadow: none !important;
+}
+.hero-content {
+  width: 64% !important;
+  max-width: 64% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
