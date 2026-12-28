@@ -469,20 +469,20 @@ export default function App() {
       hour: '2-digit',
       minute: '2-digit',
     });
-    const payId = rzpRes?.COD / UPI_payment_id || `pay_test_${Date.now()}`;
+    const payId = rzpRes?.payment_id || `NM-PAY-${Date.now().toString().slice(-6)}`;
     const newOrder = {
       id: orderId,
       customer: profile.name || 'Customer',
-      phone: profile.phone || '+91 8179993229',
-      email: profile.email || 'customer@organicbandi.in',
+      phone: profile.phone || '+91 98765 43210',
+      email: profile.email || 'farmer@nandasmart.in',
       location,
       date: nowStr,
       status: 'Pending',
-      payment: 'COD / UPI',
+      payment: rzpRes?.method || 'COD / UPI',
       paymentRef: payId,
       amount: totalPayable,
       items: itemsList.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, image: i.image })),
-      mainImage: itemsList[0]?.image || '/images/prod-brown-rice.jpg',
+      mainImage: itemsList[0]?.image || '/images/prod-urea.png',
       thumbs: itemsList.slice(1, 4).map((i) => i.image),
       extraCount: Math.max(0, itemsList.length - 4),
       total: `₹${totalPayable}`,
@@ -525,14 +525,14 @@ export default function App() {
         {
           id: `cust-${Date.now()}`,
           title: profile.name || 'Customer',
-          phone: profile.phone || '+91 8179993229',
-          email: profile.email || 'customer@organicbandi.in',
+          phone: profile.phone || '+91 98765 43210',
+          email: profile.email || 'farmer@nandasmart.in',
           orders: 1,
           spent: `₹${totalPayable.toLocaleString('en-IN')}`,
           type: 'New',
           lastOrder: nowStr,
           active: true,
-          image: profile.avatar || '/images/avatar-priya.jpg',
+          image: profile.avatar || '/images/logo.png',
         },
         ...prev,
       ];
