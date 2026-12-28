@@ -5716,3 +5716,83 @@ html, body {
   object-fit: cover;
   object-position: center bottom;
 }
+
+
+/* ============================================================
+   V6 UI: MY ORDERS (image copy 27) & ACCOUNT / PROFILE (image copy 28)
+   ============================================================ */
+
+/* My Orders Maroon Theme matching image copy 27 */
+.orders-banner.nm-bright-banner .orders-banner-title {
+  color: #880E1F !important;
+}
+.orders-tab {
+  background: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  color: #880E1F !important;
+}
+.orders-tab svg {
+  color: #880E1F !important;
+}
+.orders-tab.active {
+  background: #880E1F !important;
+  border-color: #880E1F !important;
+  color: #ffffff !important;
+}
+.orders-tab.active svg {
+  color: #ffffff !important;
+}
+.order-card {
+  background: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 16px !important;
+}
+.order-main-img,
+.order-mini-thumb {
+  object-fit: contain !important;
+  background: #ffffff !important;
+  padding: 3px !important;
+  border: 1px solid #f3f4f6 !important;
+  border-radius: 10px !important;
+}
+.order-id,
+.order-total {
+  color: #880E1F !important;
+}
+.order-action-btn {
+  background: #880E1F !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+.order-action-btn svg {
+  color: #ffffff !important;
+}
+
+/* Account / Profile Page matching image copy 28 */
+.profile-banner.nm-bright-banner {
+  margin: 8px 10px 0 !important;
+  border-radius: 16px !important;
+  padding: 16px 14px 26px !important;
+}
+.stats-grid {
+  position: relative;
+  z-index: 2;
+  margin: -14px 10px 10px !important;
+  gap: 8px !important;
+}
+.stat-card {
+  border-radius: 14px !important;
+  box-shadow: 0 3px 10px rgba(10, 77, 26, 0.08) !important;
+  border: 1px solid #e5e7eb !important;
+}
+.account-menu-card {
+  margin: 0 10px 16px !important;
+  border-radius: 16px !important;
+  border: 1.5px solid #e5e7eb !important;
+}
+.account-menu-title {
+  color: #0A4D1A !important;
+}
+.account-menu-title.danger {
+  color: #B91C1C !important;
+}
