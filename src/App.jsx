@@ -40,7 +40,7 @@ import AddressView from './components/AddressView';
 import SupportView from './components/SupportView';
 import AdminPanel from './components/AdminPanel';
 import CateringView, { DEFAULT_CATERING_MENU } from './components/CateringView';
-import { openCOD / UPIPayment } from './utils/integrations';
+import { openRazorpayPayment } from './utils/integrations';
 import {
   ALL_CATEGORIES,
   AVAILABLE_COUPONS,
@@ -478,7 +478,7 @@ export default function App() {
       date: nowStr,
       status: 'Pending',
       payment: 'COD / UPI',
-      COD / UPIPaymentId: payId,
+      paymentRef: payId,
       amount: totalPayable,
       items: itemsList.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, image: i.image })),
       mainImage: itemsList[0]?.image || '/images/prod-brown-rice.jpg',
@@ -547,7 +547,7 @@ export default function App() {
       return;
     }
     const totalPayable = product.price * qty;
-    openCOD / UPIPayment({
+    openRazorpayPayment({
       amount: totalPayable,
       customerName: profile.name,
       customerEmail: profile.email,
@@ -573,7 +573,7 @@ export default function App() {
       return;
     }
     const totalPayable = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    openCOD / UPIPayment({
+    openRazorpayPayment({
       amount: totalPayable,
       customerName: profile.name,
       customerEmail: profile.email,
