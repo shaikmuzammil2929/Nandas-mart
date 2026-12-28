@@ -5144,6 +5144,9 @@ body {
    V3 FIXES: ZERO SPLASH SIDE-BARS, BRIGHT HERO SLIDES, CLEAN 1:1 CONTAIN IMAGES
    ============================================================ */
 
+.splash-screen {
+  background: #ffffff !important;
+}
 .splash-frame {
   width: 100vw !important;
   max-width: 100vw !important;
@@ -5158,6 +5161,9 @@ body {
 }
 
 /* Bright Hero Banner with 16:7 responsive framing */
+.hero-banner::before {
+  display: none !important;
+}
 .hero-banner {
   aspect-ratio: 16 / 7;
   min-height: 174px;

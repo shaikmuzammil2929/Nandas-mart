@@ -91,7 +91,7 @@ export default function App() {
   ]);
   const [products, setProducts] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_products');
+      const saved = localStorage.getItem('nandas_mart_v3_products');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : PRODUCTS;
     } catch {
@@ -100,7 +100,7 @@ export default function App() {
   });
   const [categories, setCategories] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_categories');
+      const saved = localStorage.getItem('nandas_mart_v3_categories');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : ALL_CATEGORIES;
     } catch {
@@ -109,7 +109,7 @@ export default function App() {
   });
   const [orders, setOrders] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_orders');
+      const saved = localStorage.getItem('nandas_mart_v3_orders');
       const parsed = saved ? JSON.parse(saved) : null;
       return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ORDERS;
     } catch {
@@ -623,9 +623,9 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('organic_bandi_products', JSON.stringify(products));
-      localStorage.setItem('organic_bandi_categories', JSON.stringify(categories));
-      localStorage.setItem('organic_bandi_orders', JSON.stringify(orders));
+      localStorage.setItem('nandas_mart_v3_products', JSON.stringify(products));
+      localStorage.setItem('nandas_mart_v3_categories', JSON.stringify(categories));
+      localStorage.setItem('nandas_mart_v3_orders', JSON.stringify(orders));
       localStorage.setItem('organic_bandi_customers', JSON.stringify(customers));
       localStorage.setItem('organic_bandi_payments', JSON.stringify(payments));
       saveServerStore({ products, categories, orders, customers, payments });
