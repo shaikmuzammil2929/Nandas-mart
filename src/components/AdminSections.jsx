@@ -464,7 +464,7 @@ export function CustomersAdmin({ items, onOpenModal, onToggleActive, onEdit, onD
 
   const handleExport = () => {
     exportRowsToCsv(
-      'organic-bandi-customers.csv',
+      'nandas-mart-customers.csv',
       ['Customer', 'Phone', 'Email', 'Orders', 'Total Spent', 'Type', 'Status'],
       filtered.map((c) => [
         c.title,
@@ -952,7 +952,7 @@ export function CateringAdmin({
 
   const handleExport = () => {
     exportRowsToCsv(
-      'organic-bandi-catering.csv',
+      'nandas-mart-catering.csv',
       ['Order ID', 'Customer', 'Event Type', 'Event Date', 'Guests', 'Package', 'Amount', 'Status'],
       filteredOrders.map((o) => [
         o.id,
@@ -1293,7 +1293,7 @@ export function SupportAdmin({ tickets, onResolveTicket, supportMessages, onSend
 
   const handleExport = () => {
     exportRowsToCsv(
-      'organic-bandi-support-tickets.csv',
+      'nandas-mart-support-tickets.csv',
       ['Ticket ID', 'Customer', 'Subject', 'Category', 'Priority', 'Status', 'Assigned To', 'Created On'],
       filtered.map((t) => [t.id, t.customer, t.subject, t.category, t.priority, t.status, t.assignedTo, t.createdAt])
     );
@@ -1595,7 +1595,7 @@ export function ReviewsAdmin({ reviews, onDeleteReview }) {
 
   const handleExport = () => {
     exportRowsToCsv(
-      'organic-bandi-reviews.csv',
+      'nandas-mart-reviews.csv',
       ['Customer', 'Product', 'Rating', 'Comment', 'Status'],
       filtered.map((r) => [r.name, r.product, `${r.rating} Stars`, r.comment, r.status])
     );
@@ -1826,7 +1826,7 @@ export function StaffAdmin({ staffList, onCreateStaff, onDeleteStaff }) {
     onCreateStaff({
       id: `STF-${Math.floor(1005 + Math.random() * 900)}`,
       name: name.trim(),
-      contact: contact.trim() || 'staff@organicbandi.com',
+      contact: contact.trim() || 'staff@nandasmart.in',
       role,
       dept,
       permissions: perms,
@@ -1840,7 +1840,7 @@ export function StaffAdmin({ staffList, onCreateStaff, onDeleteStaff }) {
 
   const handleExport = () => {
     exportRowsToCsv(
-      'organic-bandi-staff.csv',
+      'nandas-mart-staff.csv',
       ['Staff ID', 'Name', 'Role', 'Department', 'Contact', 'Status'],
       filtered.map((s) => [s.id, s.name, s.role, s.dept, s.contact, s.status])
     );
@@ -2560,7 +2560,7 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
 
   const handleExport = () => {
     exportRowsToCsv(
-      'organic-bandi-orders.csv',
+      'nandas-mart-orders.csv',
       ['Order ID', 'Customer', 'Phone', 'Amount', 'Payment', 'Location', 'Order Date', 'Status', 'Shiprocket ID'],
       filtered.map((o) => [
         o.id,

@@ -68,7 +68,7 @@ export default function SupportView({ tickets, onRaiseTicket, onBack, onOpenOrde
   const [chatInput, setChatInput] = useState('');
   const [messages, setMessages] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_support_chat');
+      const saved = localStorage.getItem('nandas_mart_support_chat');
       const parsed = saved ? JSON.parse(saved) : null;
       return parsed && parsed.length > 0 ? parsed : INITIAL_MESSAGES;
     } catch {
@@ -86,7 +86,7 @@ export default function SupportView({ tickets, onRaiseTicket, onBack, onOpenOrde
   const persistMessages = (next) => {
     setMessages(next);
     try {
-      localStorage.setItem('organic_bandi_support_chat', JSON.stringify(next));
+      localStorage.setItem('nandas_mart_support_chat', JSON.stringify(next));
     } catch {
       // Ignore storage errors
     }

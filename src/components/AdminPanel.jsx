@@ -176,7 +176,7 @@ export default function AdminPanel({
   const [ticketAnswers, setTicketAnswers] = useState({});
   const [supportMessages, setSupportMessages] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_support_chat');
+      const saved = localStorage.getItem('nandas_mart_support_chat');
       return saved
         ? JSON.parse(saved)
         : [
@@ -501,7 +501,7 @@ export default function AdminPanel({
     ];
     setSupportMessages(next);
     try {
-      localStorage.setItem('organic_bandi_support_chat', JSON.stringify(next));
+      localStorage.setItem('nandas_mart_support_chat', JSON.stringify(next));
     } catch {
       // Ignore storage errors
     }
@@ -572,7 +572,7 @@ export default function AdminPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `organic-bandi-report-${repFrom}-to-${repTo}.csv`;
+    a.download = `nandas-mart-report-${repFrom}-to-${repTo}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     onShowToast('Excel (CSV) report downloaded!');
@@ -1109,7 +1109,7 @@ export default function AdminPanel({
                 const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const next = [...supportMessages, { id: `adm-${Date.now()}`, sender: 'admin', text: txt.trim(), time: nowTime }];
                 setSupportMessages(next);
-                try { localStorage.setItem('organic_bandi_support_chat', JSON.stringify(next)); } catch { /* ignore */ }
+                try { localStorage.setItem('nandas_mart_support_chat', JSON.stringify(next)); } catch { /* ignore */ }
                 onShowToast('Reply sent!');
               }}
             />

@@ -30,7 +30,7 @@ export default function AboutView({ onNavigateShop, onContactUs }) {
         </p>
         <p className="about-text">
           We are passionate about bringing the goodness of nature closer to every home. Organic
-          Bandi focuses on carefully selected organic and natural products that celebrate
+          Nandas Mart focuses on carefully selected organic and natural products that celebrate
           traditional food habits and a healthier lifestyle.
         </p>
         <p className="about-text">

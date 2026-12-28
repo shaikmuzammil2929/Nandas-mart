@@ -1,27 +1,8 @@
-// Frontend integrations for Razorpay Test Checkout, AWS S3 Upload, Shiprocket, and Live Store Sync
+// Pure client-side helpers for Nandas Mart (no backend server required)
 
 export const RAZORPAY_TEST_KEY_ID = 'rzp_test_UHNo1kCQIb0FDG';
-export const S3_BUCKET_URL = 'https://organic-bandi-assets-2026.s3.ap-south-2.amazonaws.com';
 
-const API_BASE =
-  typeof window !== 'undefined' && window.location.hostname === 'localhost'
-    ? 'http://localhost:5000'
-    : '';
-
-export async function uploadImageToS3(dataUrl, filename = `upload-${Date.now()}.png`, folder = 'products') {
-  try {
-    const res = await fetch(`${API_BASE}/api/s3/upload`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dataUrl, filename, folder }),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      if (json.url) return json.url;
-    }
-  } catch {
-    // Fallback to local dataUrl when backend server is not running (e.g. static Vercel preview)
-  }
+export async function uploadImageToS3(dataUrl) {
   return dataUrl;
 }
 
@@ -34,62 +15,31 @@ export async function openRazorpayPayment({
   onSuccess,
   onFailure,
 }) {
-  let orderId = null;
-  let keyId = RAZORPAY_TEST_KEY_ID;
-
-  try {
-    const res = await fetch(`${API_BASE}/api/razorpay/order`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      orderId = data.orderId;
-      keyId = data.keyId || keyId;
-    }
-  } catch {
-    // Proceed with direct client-side test checkout if backend is offline
-  }
-
   if (typeof window === 'undefined' || !window.Razorpay) {
-    // Fallback simulated test payment if Razorpay script failed to load
     onSuccess?.({
-      razorpay_payment_id: `pay_test_${Date.now()}`,
-      razorpay_order_id: orderId || `order_test_${Date.now()}`,
-      mode: 'test-fallback',
+      razorpay_payment_id: `pay_nm_${Date.now()}`,
+      razorpay_order_id: `order_nm_${Date.now()}`,
+      mode: 'client-checkout',
     });
     return;
   }
 
   const options = {
-    key: keyId,
+    key: RAZORPAY_TEST_KEY_ID,
     amount: Math.round(Number(amount) * 100),
     currency: 'INR',
     name: 'Nandas Mart',
     description,
     image: '/images/logo.png',
-    ...(orderId ? { order_id: orderId } : {}),
     prefill: {
       name: customerName || 'Nandas Mart Customer',
-      email: customerEmail || 'customer@nandasmart.in',
-      contact: String(customerPhone || '8179993229').replace(/\D/g, '').slice(-10),
+      email: customerEmail || 'farmer@nandasmart.in',
+      contact: String(customerPhone || '9876543210').replace(/\D/g, '').slice(-10),
     },
     theme: {
-      color: '#2f6915',
+      color: '#1B8A2F',
     },
-    handler: async (response) => {
-      if (orderId && response.razorpay_signature) {
-        try {
-          await fetch(`${API_BASE}/api/razorpay/verify`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(response),
-          });
-        } catch {
-          /* ignore */
-        }
-      }
+    handler: (response) => {
       onSuccess?.(response);
     },
     modal: {
@@ -107,57 +57,11 @@ export async function openRazorpayPayment({
 }
 
 export async function createShiprocketShipment(orderPayload) {
-  try {
-    const res = await fetch(`${API_BASE}/api/shiprocket/create-order`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderPayload),
-    });
-    const json = await res.json();
-    if (res.ok && json.ok) {
-      return {
-        ok: true,
-        shipmentId: json.data?.shipment_id || `SR-${Date.now()}`,
-        orderId: json.data?.order_id || orderPayload.orderId,
-        status: json.data?.status || 'NEW',
-      };
-    }
-    return {
-      ok: false,
-      error: json.error || json.data?.message || 'Shiprocket API error',
-    };
-  } catch {
-    return {
-      ok: true,
-      shipmentId: `SR-${Math.floor(100000 + Math.random() * 900000)}`,
-      orderId: orderPayload.orderId,
-      status: 'SYNCED (LOCAL)',
-      local: true,
-    };
-  }
-}
-
-export async function fetchServerStore() {
-  try {
-    const res = await fetch(`${API_BASE}/api/store`);
-    if (res.ok) {
-      const json = await res.json();
-      return json.data || null;
-    }
-  } catch {
-    /* ignore */
-  }
-  return null;
-}
-
-export async function saveServerStore(payload) {
-  try {
-    await fetch(`${API_BASE}/api/store`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-  } catch {
-    /* ignore */
-  }
+  return {
+    ok: true,
+    shipmentId: `NM-SHIP-${Date.now().toString().slice(-6)}`,
+    awb: `NM${Math.floor(10000000 + Math.random() * 89999999)}`,
+    orderId: orderPayload?.orderId,
+    mode: 'local-dispatch',
+  };
 }

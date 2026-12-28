@@ -40,11 +40,7 @@ import AddressView from './components/AddressView';
 import SupportView from './components/SupportView';
 import AdminPanel from './components/AdminPanel';
 import CateringView, { DEFAULT_CATERING_MENU } from './components/CateringView';
-import {
-  openRazorpayPayment,
-  fetchServerStore,
-  saveServerStore,
-} from './utils/integrations';
+import { openRazorpayPayment } from './utils/integrations';
 import {
   ALL_CATEGORIES,
   AVAILABLE_COUPONS,
@@ -62,7 +58,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     try {
-      return localStorage.getItem('organic_bandi_logged_in') === 'true';
+      return localStorage.getItem('nandas_mart_logged_in') === 'true';
     } catch {
       return false;
     }
@@ -118,7 +114,7 @@ export default function App() {
   });
   const [customers, setCustomers] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_customers');
+      const saved = localStorage.getItem('nandas_mart_customers');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -126,7 +122,7 @@ export default function App() {
   });
   const [payments, setPayments] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_payments');
+      const saved = localStorage.getItem('nandas_mart_payments');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -134,7 +130,7 @@ export default function App() {
   });
   const [reviews, setReviews] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_reviews');
+      const saved = localStorage.getItem('nandas_mart_reviews');
       const parsed = saved ? JSON.parse(saved) : null;
       return parsed && parsed.length > 0 ? parsed : DEFAULT_REVIEWS;
     } catch {
@@ -147,7 +143,7 @@ export default function App() {
   const [cateringBookings, setCateringBookings] = useState([]);
   const [tickets, setTickets] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_tickets');
+      const saved = localStorage.getItem('nandas_mart_tickets');
       return saved
         ? JSON.parse(saved)
         : [{ id: 'TKT-1042', subject: 'Delivery timing enquiry', status: 'Resolved', answer: 'Morning slot confirmed between 9 AM – 12 PM.' }];
@@ -157,7 +153,7 @@ export default function App() {
   });
   const [siteSettings, setSiteSettings] = useState(() => {
     try {
-      const saved = localStorage.getItem('organic_bandi_settings');
+      const saved = localStorage.getItem('nandas_mart_settings');
       if (saved) return JSON.parse(saved);
     } catch {
       // ignore
@@ -185,7 +181,7 @@ export default function App() {
     };
   });
   const [profile, setProfile] = useState(() => {
-    const savedAvatar = localStorage.getItem('organic_bandi_avatar');
+    const savedAvatar = localStorage.getItem('nandas_mart_avatar');
     return {
       name: 'Ramesh Nanda',
       email: 'farmer@nandasmart.in',
@@ -261,7 +257,7 @@ export default function App() {
     const next = [{ id: newId, subject, status: 'Open', answer: '' }, ...tickets];
     setTickets(next);
     try {
-      localStorage.setItem('organic_bandi_tickets', JSON.stringify(next));
+      localStorage.setItem('nandas_mart_tickets', JSON.stringify(next));
     } catch {
       // ignore
     }
@@ -274,7 +270,7 @@ export default function App() {
     );
     setTickets(next);
     try {
-      localStorage.setItem('organic_bandi_tickets', JSON.stringify(next));
+      localStorage.setItem('nandas_mart_tickets', JSON.stringify(next));
     } catch {
       // ignore
     }
@@ -283,7 +279,7 @@ export default function App() {
   const handleUpdateSettings = (nextSettings) => {
     setSiteSettings(nextSettings);
     try {
-      localStorage.setItem('organic_bandi_settings', JSON.stringify(nextSettings));
+      localStorage.setItem('nandas_mart_settings', JSON.stringify(nextSettings));
     } catch {
       // ignore
     }
@@ -302,7 +298,7 @@ export default function App() {
   const handleChangeAvatar = (dataUrl) => {
     setProfile((prev) => ({ ...prev, avatar: dataUrl }));
     try {
-      localStorage.setItem('organic_bandi_avatar', dataUrl);
+      localStorage.setItem('nandas_mart_avatar', dataUrl);
     } catch {
       // Ignore storage quota errors
     }
@@ -326,7 +322,7 @@ export default function App() {
     setReviews((prev) => {
       const updated = [newReview, ...prev];
       try {
-        localStorage.setItem('organic_bandi_reviews', JSON.stringify(updated));
+        localStorage.setItem('nandas_mart_reviews', JSON.stringify(updated));
       } catch {
         // Ignore storage errors
       }
@@ -424,7 +420,7 @@ export default function App() {
         setIsLoggedIn(true);
         setIsAdminMode(true);
         try {
-          localStorage.setItem('organic_bandi_logged_in', 'true');
+          localStorage.setItem('nandas_mart_logged_in', 'true');
         } catch { /* ignore */ }
         showToast('Welcome to Nandas Mart Admin Panel!');
         return;
@@ -432,7 +428,7 @@ export default function App() {
 
       setIsLoggedIn(true);
       try {
-        localStorage.setItem('organic_bandi_logged_in', 'true');
+        localStorage.setItem('nandas_mart_logged_in', 'true');
       } catch { /* ignore */ }
 
       setProfile((p) => ({
@@ -448,7 +444,7 @@ export default function App() {
 
     setIsLoggedIn(true);
     try {
-      localStorage.setItem('organic_bandi_logged_in', 'true');
+      localStorage.setItem('nandas_mart_logged_in', 'true');
     } catch { /* ignore */ }
     const identifier = String(payload || '');
     if (identifier.includes('@')) {
@@ -626,26 +622,10 @@ export default function App() {
       localStorage.setItem('nandas_mart_v3_products', JSON.stringify(products));
       localStorage.setItem('nandas_mart_v3_categories', JSON.stringify(categories));
       localStorage.setItem('nandas_mart_v3_orders', JSON.stringify(orders));
-      localStorage.setItem('organic_bandi_customers', JSON.stringify(customers));
-      localStorage.setItem('organic_bandi_payments', JSON.stringify(payments));
-      saveServerStore({ products, categories, orders, customers, payments });
+      localStorage.setItem('nandas_mart_customers', JSON.stringify(customers));
+      localStorage.setItem('nandas_mart_payments', JSON.stringify(payments));
     } catch { /* ignore */ }
   }, [products, categories, orders, customers, payments]);
-
-  useEffect(() => {
-    let mounted = true;
-    fetchServerStore().then((remote) => {
-      if (!mounted || !remote) return;
-      if (Array.isArray(remote.products) && remote.products.length) setProducts(remote.products);
-      if (Array.isArray(remote.categories) && remote.categories.length) setCategories(remote.categories);
-      if (Array.isArray(remote.orders)) setOrders(remote.orders);
-      if (Array.isArray(remote.customers)) setCustomers(remote.customers);
-      if (Array.isArray(remote.payments)) setPayments(remote.payments);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   if (isAdminMode) {
     return (
@@ -1319,7 +1299,7 @@ export default function App() {
                 <Coins size={38} color="#d98218" style={{ margin: '0 auto 8px' }} />
                 <div style={{ fontSize: 26, fontWeight: 800, color: '#4e2609' }}>250 Points</div>
                 <p style={{ fontSize: 12.5, color: '#66635c', margin: '6px 0 14px' }}>
-                  Worth ₹125 in Organic Bandi credits. Earn 10 points on every ₹100 spent!
+                  Worth ₹125 in Organic Nandas Mart credits. Earn 10 points on every ₹100 spent!
                 </p>
                 <button
                   className="add-cart-btn"
@@ -1351,7 +1331,7 @@ export default function App() {
             {modal === 'terms' && (
               <div style={{ fontSize: 12.5, color: '#4f4a42', lineHeight: 1.55, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: '#231f20' }}>
-                  <FileText size={16} color="#3b7a1e" /> Organic Bandi Terms of Service
+                  <FileText size={16} color="#3b7a1e" /> Organic Nandas Mart Terms of Service
                 </div>
                 <p style={{ whiteSpace: 'pre-line' }}>{siteSettings.termsConditions}</p>
               </div>
@@ -1392,7 +1372,7 @@ export default function App() {
                     onClick={() => {
                       setIsLoggedIn(false);
                       try {
-                        localStorage.removeItem('organic_bandi_logged_in');
+                        localStorage.removeItem('nandas_mart_logged_in');
                       } catch { /* ignore */ }
                       setModal(null);
                       handleNavigate('account');
