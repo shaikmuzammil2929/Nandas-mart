@@ -5796,3 +5796,45 @@ html, body {
 .account-menu-title.danger {
   color: #B91C1C !important;
 }
+
+
+/* ============================================================
+   V7 UI: HOME HERO & SHOP BY CATEGORIES MAROON/BROWN BAR (image copy 24)
+   ============================================================ */
+
+.hero-banner {
+  border: 1px solid #d9ecd0;
+}
+.hero-title-dark,
+.hero-title-red {
+  color: #880E1F !important;
+}
+.nm-home-cat-card {
+  background: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.nm-home-cat-card .quick-cat-img-box {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 5px !important;
+}
+.nm-home-cat-bar {
+  background: #880E1F !important;
+  color: #ffffff !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  padding: 4px 3px !important;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.12 !important;
+}

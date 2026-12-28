@@ -174,13 +174,13 @@ export default function HomeView({
         </button>
       </div>
 
-      {/* 3. Shop by Categories (5-col grid on mobile/desktop + All Categories tile) */}
+      {/* 3. Shop by Categories matching image copy 24.png */}
       <section className="section-block">
-        <div className="section-header">
-          <h2 className="section-title">
-            <Leaf size={17} color="#1B8A2F" fill="#1B8A2F" />
-            Shop by Categories
-          </h2>
+        <div className="nm-shop-sec-divider" style={{ paddingLeft: 0, paddingRight: 0 }}>
+          <span className="line" />
+          <Leaf size={15} color="#1B8A2F" fill="#1B8A2F" />
+          <h2>Shop by Categories</h2>
+          <span className="line" />
           <button className="view-all-btn" onClick={() => onNavigate('categories')}>
             View All <ArrowRight size={14} />
           </button>
@@ -190,23 +190,23 @@ export default function HomeView({
           {activeCategories.slice(0, 9).map((cat) => (
             <button
               key={cat.id}
-              className="quick-cat-card"
+              className="quick-cat-card nm-home-cat-card"
               onClick={() => onSelectCategory(cat.id)}
             >
               <div className="quick-cat-img-box">
                 <img src={cat.image} alt={cat.title.replace(/\n/g, ' ')} className="quick-cat-img" />
               </div>
-              <span className="quick-cat-label">{cat.title.replace(/\n/g, ' ')}</span>
+              <span className="quick-cat-label nm-home-cat-bar">{cat.title.replace(/\n/g, ' ')}</span>
             </button>
           ))}
           <button
-            className="quick-cat-card"
+            className="quick-cat-card nm-home-cat-card"
             onClick={() => onNavigate('categories')}
           >
             <div className="quick-cat-img-box quick-cat-all-box">
-              <LayoutGrid size={26} color="#1B8A2F" strokeWidth={2.2} />
+              <LayoutGrid size={24} color="#1B8A2F" strokeWidth={2.2} />
             </div>
-            <span className="quick-cat-label">All Categories</span>
+            <span className="quick-cat-label nm-home-cat-bar">All Categories</span>
           </button>
         </div>
       </section>
