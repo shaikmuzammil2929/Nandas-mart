@@ -33,8 +33,8 @@ export default function CategoriesView({ categories = ALL_CATEGORIES, onSelectCa
   return (
     <div>
       <div
-        className="categories-banner"
-        style={{ backgroundImage: "url('/images/hero-bg.png')" }}
+        className="categories-banner nm-bright-banner"
+        style={{ backgroundImage: "url('/images/hero-slide-2.png')" }}
       >
         <div className="wood-sign">Agri Categories</div>
       </div>

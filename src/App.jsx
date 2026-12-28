@@ -213,8 +213,8 @@ export default function App() {
       : 'dashboard';
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setSplashState('fading'), 4500);
-    const hideTimer = setTimeout(() => setSplashState('hidden'), 5000);
+    const fadeTimer = setTimeout(() => setSplashState('fading'), 3200);
+    const hideTimer = setTimeout(() => setSplashState('hidden'), 3600);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);

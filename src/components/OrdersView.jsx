@@ -72,10 +72,10 @@ export default function OrdersView({ orders, onOrderAction }) {
 
   return (
     <div>
-      {/* Grand Header Banner with image copy 6.png */}
+      {/* Bright Hero Banner matching image copy 14.png */}
       <div
-        className="orders-banner"
-        style={{ backgroundImage: "url('/images/hero-bg.png')" }}
+        className="orders-banner nm-bright-banner"
+        style={{ backgroundImage: "url('/images/orders-hero.png')" }}
       >
         <div className="orders-banner-left">
           <div className="orders-bag-circle">
@@ -84,7 +84,7 @@ export default function OrdersView({ orders, onOrderAction }) {
           <div>
             <div className="orders-banner-title">My Orders</div>
             <div className="orders-banner-sub">
-              Track, manage and reorder your organic purchases
+              Track, manage and reorder your agri purchases
             </div>
           </div>
         </div>

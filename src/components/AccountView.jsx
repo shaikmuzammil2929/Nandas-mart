@@ -92,8 +92,8 @@ export default function AccountView({
 
       {/* Profile Banner */}
       <div
-        className="profile-banner"
-        style={{ backgroundImage: "url('/images/banner-green.png')" }}
+        className="profile-banner nm-bright-banner"
+        style={{ backgroundImage: "url('/images/hero-slide-1.png')" }}
       >
         <div className="profile-left">
           <div
