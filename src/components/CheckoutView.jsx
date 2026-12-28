@@ -71,15 +71,20 @@ export default function CheckoutView({
       onShowToast('Your cart is empty!');
       return;
     }
-    const orderId = `OB${Math.floor(12457 + Math.random() * 900)}`;
+    const fallbackOrderId = `NM${Math.floor(12457 + Math.random() * 89000)}`;
+    const paymentMethod = UPI_APPS.find((u) => u.id === selectedUpi)?.name || 'UPI / COD';
     const summary = {
-      orderId,
+      orderId: fallbackOrderId,
       totalPayable,
       address: activeAddress?.address || '',
-      upi: UPI_APPS.find((u) => u.id === selectedUpi)?.name || 'UPI Payment',
+      upi: paymentMethod,
+      paymentMethod,
     };
-    onPlaceOrder(summary);
-    setConfirmedOrder(summary);
+    const createdId = onPlaceOrder(summary);
+    setConfirmedOrder({
+      ...summary,
+      orderId: createdId || fallbackOrderId,
+    });
   };
 
   if (confirmedOrder) {

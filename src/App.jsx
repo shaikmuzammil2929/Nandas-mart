@@ -876,7 +876,7 @@ export default function App() {
       <BottomNav activeTab={activeTab} onChangeTab={handleNavigate} />
 
       {/* Hanging Floating Cart Icon */}
-      {cartCount > 0 && (
+      {cartCount > 0 && activeTab !== 'checkout' && (
         <button
           type="button"
           className={`floating-cart-btn ${cartBump ? 'bump' : ''}`}

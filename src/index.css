@@ -5338,3 +5338,14 @@ html, body {
   object-fit: cover !important;
   object-position: center !important;
 }
+
+/* Checkout Page bottom clearance & Place Order button visibility */
+.co-page {
+  padding-bottom: 110px !important;
+}
+.co-place-btn {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(90deg, #1B8A2F 0%, #0A5C1D 100%) !important;
+  color: #ffffff !important;
+}
