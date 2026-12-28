@@ -50,7 +50,7 @@ export default function AboutView({ onNavigateShop, onContactUs }) {
       <div className="about-two-col">
         <section className="about-card">
           <div className="about-sec-head">
-            <Heart size={18} color="#4e2609" />
+            <Heart size={18} color="#880E1F" />
             <h2>Our Mission</h2>
           </div>
           <p className="about-text">

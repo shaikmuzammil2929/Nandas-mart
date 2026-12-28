@@ -42,7 +42,7 @@ export default function ContactView({ onShowToast }) {
 
         <a href={`mailto:${BUSINESS_INFO.email}`} className="contact-info-card">
           <div className="contact-icon-box">
-            <Mail size={18} color="#4e2609" />
+            <Mail size={18} color="#880E1F" />
           </div>
           <div>
             <div className="contact-lbl">Email Support</div>
@@ -62,7 +62,7 @@ export default function ContactView({ onShowToast }) {
 
         <div className="contact-info-card">
           <div className="contact-icon-box">
-            <Clock size={18} color="#4e2609" />
+            <Clock size={18} color="#880E1F" />
           </div>
           <div>
             <div className="contact-lbl">Business Hours</div>

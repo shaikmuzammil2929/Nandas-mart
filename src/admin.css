@@ -5,7 +5,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   background: #f6f4ea;
-  color: #4e2609;
+  color: #880E1F;
   position: relative;
 }
 
@@ -287,7 +287,7 @@
 .adm-kpi-val {
   font-size: 17px;
   font-weight: 800;
-  color: #4e2609;
+  color: #880E1F;
 }
 
 .adm-kpi-trend {
@@ -373,7 +373,7 @@
 }
 
 .adm-ts-lbl { font-size: 11px; color: #3b7a1e; font-weight: 700; }
-.adm-ts-val { font-size: 19px; font-weight: 800; color: #4e2609; }
+.adm-ts-val { font-size: 19px; font-weight: 800; color: #880E1F; }
 .adm-ts-sub { font-size: 10.5px; font-weight: 700; color: #2f7d12; }
 
 .adm-mini-metrics {
@@ -435,7 +435,7 @@
   border: 1px solid #ece3cb;
   font-size: 12.5px;
   font-weight: 700;
-  color: #4e2609;
+  color: #880E1F;
 }
 
 .adm-qa-btn span { flex: 1; text-align: left; }
@@ -489,7 +489,7 @@
   margin-bottom: 4px;
 }
 
-.adm-best-name { font-size: 11px; font-weight: 700; color: #4e2609; }
+.adm-best-name { font-size: 11px; font-weight: 700; color: #880E1F; }
 .adm-best-price { font-size: 12px; font-weight: 800; color: #3b7a1e; }
 
 .adm-rec-list {
@@ -522,7 +522,7 @@
 .adm-st-out { background: #e1effc; color: #1960a6; }
 .adm-st-packing { background: #fcedd6; color: #9e5c10; }
 .adm-st-confirmed { background: #fff9c4; color: #673b11; }
-.adm-st-new { background: #f3ede0; color: #4e2609; }
+.adm-st-new { background: #f3ede0; color: #880E1F; }
 
 .adm-ba-grid {
   display: grid;
@@ -538,7 +538,7 @@
 
 .adm-ba-box.green { background: #eef7e3; }
 .adm-ba-box.cream { background: #fff9dc; }
-.adm-ba-val { font-size: 14px; font-weight: 800; color: #4e2609; }
+.adm-ba-val { font-size: 14px; font-weight: 800; color: #880E1F; }
 .adm-ba-lbl { font-size: 11px; color: #7a5a3a; }
 
 .adm-month-tag {
@@ -562,7 +562,7 @@
 
 .adm-bs-brand { font-size: 17px; color: #673b11; }
 .adm-bs-sub { font-size: 11px; color: #7a5a3a; }
-.adm-bs-mid { font-size: 13px; font-weight: 700; color: #4e2609; }
+.adm-bs-mid { font-size: 13px; font-weight: 700; color: #880E1F; }
 
 .adm-grow-btn {
   display: inline-flex;
@@ -735,7 +735,7 @@
 
 .adm-cancel-btn {
   background: #f3ede0;
-  color: #4e2609;
+  color: #880E1F;
   font-size: 12px;
   font-weight: 700;
   padding: 7px 12px;
@@ -745,7 +745,7 @@
 .adm-row-title {
   display: block;
   font-size: 13px;
-  color: #4e2609;
+  color: #880E1F;
 }
 
 .adm-row-actions {

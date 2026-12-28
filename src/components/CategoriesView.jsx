@@ -49,6 +49,9 @@ export default function CategoriesView({ categories = ALL_CATEGORIES, onSelectCa
                 />
               </div>
               <div className="nm-cat-wave-footer">
+                <svg className="nm-cat-wave-svg" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,18 Q55,0 120,10 T200,6 L200,22 L0,22 Z" fill="#880E1F" />
+                </svg>
                 <span className="nm-cat-card-title">{cat.title}</span>
                 <span className="nm-cat-arrow-btn">
                   <ArrowRight size={13} strokeWidth={2.6} />

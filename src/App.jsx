@@ -1277,7 +1277,7 @@ export default function App() {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#4e2609' }}>{addr.label}</div>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: '#880E1F' }}>{addr.label}</div>
                       <div style={{ fontSize: 12, fontWeight: 600 }}>{addr.name} &bull; {addr.phone}</div>
                       <div style={{ fontSize: 12, color: '#66635c' }}>{addr.address}</div>
                     </div>
@@ -1395,7 +1395,7 @@ export default function App() {
             {modal === 'rewards' && (
               <div style={{ textAlign: 'center', padding: '10px 4px' }}>
                 <Coins size={38} color="#d98218" style={{ margin: '0 auto 8px' }} />
-                <div style={{ fontSize: 26, fontWeight: 800, color: '#4e2609' }}>250 Points</div>
+                <div style={{ fontSize: 26, fontWeight: 800, color: '#880E1F' }}>250 Points</div>
                 <p style={{ fontSize: 12.5, color: '#66635c', margin: '6px 0 14px' }}>
                   Worth ₹125 in Organic Nandas Mart credits. Earn 10 points on every ₹100 spent!
                 </p>

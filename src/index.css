@@ -8,7 +8,7 @@
   --green-dark: #255810;
   --green-light: #ebf5e1;
   --brown-heading: #673b11;
-  --text-main: #4e2609;
+  --text-main: #880E1F;
   --text-muted: #7a5a3a;
   --border-soft: #ebe6d8;
   --red-discount: #e52521;
@@ -4127,13 +4127,13 @@ img {
 
 .sup-bubble.admin {
   background: #ffffff;
-  color: #4e2609;
+  color: #880E1F;
   border-top-left-radius: 4px;
 }
 
 .sup-bubble.user {
   background: #fffa9c;
-  color: #4e2609;
+  color: #880E1F;
   border: 1px solid rgba(103, 59, 17, 0.2);
   border-top-right-radius: 4px;
 }
@@ -5877,4 +5877,48 @@ html, body {
 .nm-shop-sec-divider .view-all-btn {
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+
+/* ============================================================
+   V9 FIXES: HERO LEFT ALIGN + NO WHITE PATCH, CURVED WAVE CATEGORIES, ROYAL MAROON
+   ============================================================ */
+
+.hero-banner {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+.hero-content {
+  margin-left: 0 !important;
+  text-align: left !important;
+  max-width: 66% !important;
+}
+.hero-overlay-grad {
+  background: linear-gradient(90deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0) 68%) !important;
+}
+
+/* Smooth curved wave on Categories cards matching image copy 30 */
+.nm-cat-wave-footer {
+  border-top-left-radius: 0 !important;
+  background: #880E1F !important;
+  margin-top: 10px;
+}
+.nm-cat-wave-svg {
+  position: absolute;
+  top: -16px;
+  left: 0;
+  width: 100%;
+  height: 17px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Royal Maroon accents across Products, FAQs, Badges */
+.product-name,
+.faq-q,
+.pd-title,
+.about-card h2,
+.contact-info-card h2,
+.contact-form-card h2 {
+  color: #880E1F !important;
 }
