@@ -87,9 +87,6 @@ export default function CheckoutView({
       orderId: createdId || fallbackOrderId,
     });
     document.querySelector('.main-content')?.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      onViewOrders?.();
-    }, 2200);
   };
 
   if (confirmedOrder) {
