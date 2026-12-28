@@ -5041,3 +5041,100 @@ body {
   color: #991B1B;
   font-weight: 700;
 }
+
+
+/* ============================================================
+   V2 FIXES: FULLSCREEN SPLASH, SITE BG (image copy 7), FOOTER & BOTTOM NAV COLORS
+   ============================================================ */
+
+.app-shell {
+  background-color: #ffffff;
+  background-image: url('/images/site-bg.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.main-content {
+  background: transparent !important;
+}
+
+.section-block {
+  background: rgba(255, 255, 255, 0.9);
+  margin: 6px 8px;
+  border-radius: 16px;
+}
+
+/* Fullscreen Splash Screen Fix */
+.splash-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
+  background: #082412 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+}
+.splash-frame {
+  width: 100% !important;
+  max-width: 480px !important;
+  height: 100dvh !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Bottom Nav: remove yellow #FFFA9C, use clean soft green-white matching image.png */
+.bottom-nav-wrap {
+  background: transparent !important;
+}
+.bottom-nav {
+  background: #F4FAF1 !important;
+  border-top: 1px solid #d9ecd0 !important;
+}
+.nav-item span {
+  color: #16301B !important;
+}
+.nav-item.active span {
+  color: #1B8A2F !important;
+  font-weight: 700 !important;
+}
+
+/* Footer Colors: Rich Dark Green Agri Theme matching Nandas Mart */
+.home-footer {
+  background: linear-gradient(180deg, #0A4D1A 0%, #073812 100%) !important;
+  color: #ffffff !important;
+  border-top: 3px solid #39A900 !important;
+}
+.home-footer .hf-heading {
+  color: #A3E635 !important;
+}
+.home-footer .hf-desc,
+.home-footer .hf-contact-list li,
+.home-footer .hf-contact-list a,
+.home-footer .hf-link-list button {
+  color: #E5F5DF !important;
+}
+.home-footer .hf-motto {
+  color: #FDE047 !important;
+}
+.home-footer .hf-bottom {
+  background: rgba(0, 0, 0, 0.22) !important;
+  color: #D1FAE5 !important;
+}
+.home-footer .hf-policy-links button {
+  color: #A3E635 !important;
+}
+.home-footer .hf-social-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+/* Floating Cart positioned cleanly above Bottom Nav */
+.floating-cart-btn {
+  background: linear-gradient(135deg, #0A4D1A 0%, #1B8A2F 100%) !important;
+  border: 2px solid #A3E635 !important;
+  bottom: 84px !important;
+}

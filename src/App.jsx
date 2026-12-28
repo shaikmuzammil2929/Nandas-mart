@@ -680,12 +680,13 @@ export default function App() {
     );
   }
 
+  if (splashState !== 'hidden') {
+    return <SplashScreen fadingOut={splashState === 'fading'} />;
+  }
+
   if (!isLoggedIn && !isAdminMode) {
     return (
       <div className="app-shell app-shell-login">
-        {splashState !== 'hidden' && (
-          <SplashScreen fadingOut={splashState === 'fading'} />
-        )}
         <LoginView onLogin={handleLogin} onShowToast={showToast} />
         {toast && <div className="toast-banner">{toast}</div>}
       </div>
@@ -694,9 +695,6 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      {splashState !== 'hidden' && (
-        <SplashScreen fadingOut={splashState === 'fading'} />
-      )}
 
       <GlobalHeader
         cartCount={cartCount}
@@ -1181,23 +1179,6 @@ export default function App() {
                       </button>
                     );
                   })}
-                  <button
-                    type="button"
-                    className="grand-menu-item"
-                    onClick={() => {
-                      setModal(null);
-                      setIsAdminMode(true);
-                    }}
-                  >
-                    <div className="grand-menu-icon">
-                      <Shield size={18} />
-                    </div>
-                    <div className="grand-menu-text">
-                      <div className="grand-menu-item-title">Admin Panel</div>
-                      <div className="grand-menu-item-desc">Manage products, orders, categories &amp; settings</div>
-                    </div>
-                    <ChevronRight size={17} color="#5c6356" />
-                  </button>
                 </div>
               </div>
             )}

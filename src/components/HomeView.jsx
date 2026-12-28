@@ -48,6 +48,40 @@ export default function HomeView({
   const [reviewText, setReviewText] = useState('');
   const [heroSlide, setHeroSlide] = useState(0);
 
+  const HERO_SLIDES = [
+    {
+      titleGreen: siteSettings?.heroTitleGreen || 'Complete',
+      titleDark: 'Farm Solutions',
+      titleRed: siteSettings?.heroTitleBrown || 'for Higher Yields',
+      image: siteSettings?.heroImage || '/images/hero-bg.png',
+      cta: 'Shop Now',
+      action: () => onNavigate('shop'),
+    },
+    {
+      titleGreen: '100% Genuine',
+      titleDark: 'Fertilizers & Seeds',
+      titleRed: 'Direct to Farm Gate',
+      image: '/images/login-header.png',
+      cta: 'Explore Seeds',
+      action: () => onSelectCategory('seeds'),
+    },
+    {
+      titleGreen: 'Smart Farming',
+      titleDark: 'Crop Protection &',
+      titleRed: 'Drip Irrigation',
+      image: '/images/smart-farming-bg.png',
+      cta: 'View Tools',
+      action: () => onSelectCategory('irrigation'),
+    },
+  ];
+
+  useEffect(() => {
+    const slideTimer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % 3);
+    }, 4000);
+    return () => clearInterval(slideTimer);
+  }, []);
+
   useEffect(() => {
     const el = revListRef.current;
     if (!el || reviews.length <= 1 || isPausedRev) return undefined;
@@ -86,16 +120,16 @@ export default function HomeView({
 
   return (
     <div className="home-page">
-      {/* 1. Hero Banner matching image.png */}
+      {/* 1. Dynamic Hero Slider matching image.png */}
       <section
         className="hero-banner"
-        style={{ backgroundImage: `url('${siteSettings?.heroImage || '/images/hero-bg.png'}')` }}
+        style={{ backgroundImage: `url('${HERO_SLIDES[heroSlide].image}')` }}
       >
         <div className="hero-overlay-grad" />
         <div className="hero-content">
-          <div className="hero-title-green">{siteSettings?.heroTitleGreen || 'Complete'}</div>
-          <div className="hero-title-dark">Farm Solutions</div>
-          <div className="hero-title-red">{siteSettings?.heroTitleBrown || 'for Higher Yields'}</div>
+          <div className="hero-title-green">{HERO_SLIDES[heroSlide].titleGreen}</div>
+          <div className="hero-title-dark">{HERO_SLIDES[heroSlide].titleDark}</div>
+          <div className="hero-title-red">{HERO_SLIDES[heroSlide].titleRed}</div>
 
           <div className="hero-badges-row">
             <span className="hero-mini-badge">
@@ -109,15 +143,15 @@ export default function HomeView({
             </span>
           </div>
 
-          <button className="hero-cta" onClick={() => onNavigate('shop')}>
-            Shop Now <ArrowRight size={14} />
+          <button className="hero-cta" onClick={HERO_SLIDES[heroSlide].action}>
+            {HERO_SLIDES[heroSlide].cta} <ArrowRight size={14} />
           </button>
         </div>
 
         <div className="hero-dots" aria-hidden="true">
-          {[0, 1, 2].map((idx) => (
+          {HERO_SLIDES.map((s, idx) => (
             <button
-              key={idx}
+              key={s.titleGreen}
               type="button"
               className={`hero-dot ${heroSlide === idx ? 'active' : ''}`}
               onClick={() => setHeroSlide(idx)}
