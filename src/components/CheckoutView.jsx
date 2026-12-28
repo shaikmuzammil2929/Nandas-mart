@@ -20,7 +20,8 @@ import {
 } from 'lucide-react';
 import { AVAILABLE_COUPONS } from '../data/mockData';
 
-const UPI_APPS = [
+const PAYMENT_OPTIONS = [
+  { id: 'cod', name: 'Cash on Delivery (COD)' },
   { id: 'gpay', name: 'Google Pay (UPI)' },
   { id: 'phonepe', name: 'PhonePe (UPI)' },
   { id: 'paytm', name: 'Paytm UPI' },
@@ -43,7 +44,7 @@ export default function CheckoutView({
 }) {
   const [couponCodeInput, setCouponCodeInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(AVAILABLE_COUPONS[0]);
-  const [selectedUpi, setSelectedUpi] = useState('gpay');
+  const [selectedUpi, setSelectedUpi] = useState('cod');
   const [upiId, setUpiId] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState(null);
 
@@ -72,7 +73,7 @@ export default function CheckoutView({
       return;
     }
     const fallbackOrderId = `NM${Math.floor(12457 + Math.random() * 89000)}`;
-    const paymentMethod = UPI_APPS.find((u) => u.id === selectedUpi)?.name || 'UPI / COD';
+    const paymentMethod = PAYMENT_OPTIONS.find((u) => u.id === selectedUpi)?.name || 'Cash on Delivery (COD)';
     const summary = {
       orderId: fallbackOrderId,
       totalPayable,
@@ -304,17 +305,17 @@ export default function CheckoutView({
         <span className="co-slot-badge">Standard (2–3 Days)</span>
       </div>
 
-      {/* UPI Payment Method */}
+      {/* Payment Method (COD & UPI) */}
       <div className="co-card">
         <div className="co-card-head">
           <span className="co-card-title">
-            <Smartphone size={16} color="#3b7a1e" /> UPI Payment
+            <CreditCard size={16} color="#3b7a1e" /> Payment Method (COD / UPI)
           </span>
           <span className="co-perk-right">Instant &amp; Secure</span>
         </div>
 
         <div className="co-upi-grid">
-          {UPI_APPS.map((app) => (
+          {PAYMENT_OPTIONS.map((app) => (
             <button
               key={app.id}
               type="button"
