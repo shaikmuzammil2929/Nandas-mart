@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LayoutGrid, ShoppingCart, Leaf, Sprout, Droplet, Wrench, Shield } from 'lucide-react';
 import { PRODUCTS, SHOP_SUB_FILTERS, SHOP_TOP_CATEGORIES } from '../data/mockData';
 import ProductCard from './ProductCard';
 
@@ -50,43 +51,66 @@ export default function ShopView({
     });
 
   return (
-    <div>
-      {/* Shop Top Banner */}
-      <div className="shop-hero">
-        <div className="shop-hero-text">
-          <h2>
-            Nandas Mart
+    <div className="nm-shop-page">
+      {/* Shop Top Banner matching image copy 24.png */}
+      <div
+        className="nm-shop-hero"
+        style={{ backgroundImage: "url('/images/hero-slide-1.png')" }}
+      >
+        <div className="nm-shop-hero-grad" />
+        <div className="nm-shop-hero-content">
+          <div className="nm-shop-hero-title">
+            Nandas Mart <Leaf size={18} color="#1B8A2F" fill="#1B8A2F" />
             <span>Agri Inputs</span>
-          </h2>
-          <p>Genuine &bull; High Yield &bull; Farm Solutions</p>
+          </div>
+          <div className="nm-shop-hero-pill">
+            Genuine &bull; High Yield &bull; Farm Solutions
+          </div>
         </div>
-        <img src="/images/cat-fertilizers.png" alt="Nandas Mart Agri Inputs" className="shop-hero-img" />
       </div>
 
-      {/* Category Pills */}
-      <div className="shop-cat-strip">
+      {/* Divider Title: Shop by Category */}
+      <div className="nm-shop-sec-divider">
+        <span className="line" />
+        <Leaf size={15} color="#1B8A2F" fill="#1B8A2F" />
+        <h2>Shop by Category</h2>
+        <span className="line" />
+      </div>
+
+      {/* 4-Column Maroon-Footer Category Grid matching image copy 24.png */}
+      <div className="nm-shop-cat-grid">
         {SHOP_TOP_CATEGORIES.map((item) => (
           <button
             key={item.id}
-            className={`shop-cat-pill ${selectedCategory === item.id ? 'active' : ''}`}
+            type="button"
+            className={`nm-shop-cat-card ${selectedCategory === item.id ? 'active' : ''}`}
             onClick={() => {
               onSelectCategory(item.id);
               setSubFilter('All');
             }}
           >
-            <img
-              src={CATEGORY_THUMBS[item.id] || '/images/cat-fertilizers.png'}
-              alt={item.label.replace(/\n/g, ' ')}
-              className="shop-cat-thumb"
-            />
-            <span>{item.label}</span>
+            <div className="nm-shop-cat-img-box">
+              {item.id === 'all' ? (
+                <LayoutGrid size={28} color="#1B8A2F" strokeWidth={2.2} />
+              ) : (
+                <img
+                  src={CATEGORY_THUMBS[item.id] || '/images/categories/fertilizers.png'}
+                  alt={item.label.replace(/\n/g, ' ')}
+                  className="nm-shop-cat-img"
+                />
+              )}
+            </div>
+            <div className="nm-shop-cat-bar">{item.label.replace(/\n/g, ' ')}</div>
           </button>
         ))}
       </div>
 
       {/* Shop Products Header + Sort */}
       <div className="shop-controls-row">
-        <h2 className="section-title">Shop Agri Products</h2>
+        <h2 className="section-title" style={{ color: '#880E1F' }}>
+          <ShoppingCart size={17} color="#111827" />
+          Shop Agri Products
+        </h2>
         <div className="sort-select-wrap">
           <span>Sort By:</span>
           <select
@@ -103,21 +127,32 @@ export default function ShopView({
       </div>
 
       {/* Sub-filter Pills */}
-      <div className="subfilter-strip">
-        {SHOP_SUB_FILTERS.map((pill) => (
-          <button
-            key={pill}
-            className={`subfilter-pill ${subFilter === pill ? 'active' : ''}`}
-            onClick={() => setSubFilter(pill)}
-          >
-            <img
-              src={SUBFILTER_THUMBS[pill] || '/images/hero-bg.png'}
-              alt={pill}
-              className="subfilter-thumb"
-            />
-            <span>{pill}</span>
-          </button>
-        ))}
+      <div className="nm-subfilter-row">
+        {SHOP_SUB_FILTERS.map((pill) => {
+          const Icon =
+            pill === 'All'
+              ? LayoutGrid
+              : pill === 'Fertilizers'
+                ? Leaf
+                : pill === 'Pesticides'
+                  ? Shield
+                  : pill === 'Seeds'
+                    ? Sprout
+                    : pill === 'Nutrition'
+                      ? Droplet
+                      : Wrench;
+          return (
+            <button
+              key={pill}
+              type="button"
+              className={`nm-subfilter-chip ${subFilter === pill ? 'active' : ''}`}
+              onClick={() => setSubFilter(pill)}
+            >
+              <Icon size={13} />
+              <span>{pill}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Products Grid */}

@@ -894,8 +894,65 @@ export default function App() {
         </button>
       )}
 
-      {/* Modals */}
-      {modal && (
+      {/* Modals & Side Drawer */}
+      {modal === 'menu' ? (
+        <div className="nm-drawer-backdrop" onClick={() => setModal(null)}>
+          <aside className="nm-drawer" onClick={(e) => e.stopPropagation()} aria-label="Nandas Mart Menu">
+            <div className="nm-drawer-header" style={{ backgroundImage: "url('/images/login-header.png')" }}>
+              <button
+                type="button"
+                className="nm-drawer-close"
+                onClick={() => setModal(null)}
+                aria-label="Close menu"
+              >
+                <X size={17} strokeWidth={2.6} />
+              </button>
+            </div>
+
+            <nav className="nm-drawer-nav">
+              {[
+                { id: 'home', label: 'Home', icon: Home },
+                { id: 'categories', label: 'Categories', icon: LayoutGrid },
+                { id: 'shop', label: 'Shop', icon: ShoppingBag },
+                ...(isLoggedIn
+                  ? [
+                      { id: 'orders', label: 'My Orders', icon: ShoppingCart },
+                      { id: 'addresses', label: 'My Address', icon: MapPinned },
+                    ]
+                  : [
+                      { id: 'account', label: 'Login / Sign In', icon: LogOut },
+                    ]),
+                { id: 'about', label: 'About Us', icon: Info },
+                { id: 'support', label: 'Support', icon: LifeBuoy },
+              ].map((nav) => {
+                const Icon = nav.icon;
+                const isActive = activeTab === nav.id;
+                return (
+                  <button
+                    key={nav.id}
+                    type="button"
+                    className={`nm-drawer-item ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      handleNavigate(nav.id);
+                      setModal(null);
+                    }}
+                  >
+                    <span className="nm-drawer-icon-box">
+                      <Icon size={18} strokeWidth={2} />
+                    </span>
+                    <span className="nm-drawer-label">{nav.label}</span>
+                    <ChevronRight size={17} color="#880E1F" />
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="nm-drawer-footer" aria-hidden="true">
+              <img src="/images/login-header.png" alt="" className="nm-drawer-footer-img" />
+            </div>
+          </aside>
+        </div>
+      ) : modal && (
         <div className="modal-backdrop" onClick={() => setModal(null)}>
           <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">

@@ -1,66 +1,58 @@
-import {
-  ArrowRight,
-  Leaf,
-  Wheat,
-  Utensils,
-  Milk,
-  Sprout,
-  Droplet,
-  Package,
-} from 'lucide-react';
+import { ArrowRight, Leaf } from 'lucide-react';
 import { ALL_CATEGORIES } from '../data/mockData';
-
-function CategoryIcon({ type }) {
-  switch (type) {
-    case 'wheat':
-      return <Wheat size={15} />;
-    case 'utensils':
-      return <Utensils size={15} />;
-    case 'milk':
-      return <Milk size={15} />;
-    case 'jar':
-      return <Package size={15} />;
-    case 'grains':
-      return <Sprout size={15} />;
-    case 'droplet':
-      return <Droplet size={15} />;
-    default:
-      return <Leaf size={15} />;
-  }
-}
 
 export default function CategoriesView({ categories = ALL_CATEGORIES, onSelectCategory }) {
   return (
-    <div>
+    <div className="nm-cat-page">
+      {/* Bright Agri Categories Hero Banner matching image copy 23/25 */}
       <div
-        className="categories-banner nm-bright-banner"
+        className="nm-cat-hero"
         style={{ backgroundImage: "url('/images/hero-slide-2.png')" }}
       >
-        <div className="wood-sign">Agri Categories</div>
+        <div className="nm-cat-hero-grad" />
+        <div className="nm-cat-hero-content">
+          <div className="nm-cat-hero-leaf" aria-hidden="true">
+            <Leaf size={18} color="#1B8A2F" fill="#1B8A2F" />
+          </div>
+          <h1 className="nm-cat-hero-title">
+            <span className="green">Agri</span>{' '}
+            <span className="maroon">Categories</span>
+          </h1>
+          <p className="nm-cat-hero-sub">
+            Everything Your Farm Needs
+            <br />
+            in One Place
+          </p>
+        </div>
       </div>
 
-      <div className="categories-grid">
+      {/* 2-Column Maroon-Wave Category Cards matching image copy 25 */}
+      <div className="nm-cat-grid">
         {categories
           .filter((c) => c.active !== false)
           .map((cat) => (
             <button
               key={cat.id}
-              className="category-card"
+              type="button"
+              className="nm-cat-card"
               onClick={() => onSelectCategory(cat.id)}
             >
-              <img
-                src={cat.image}
-                alt={cat.title.replace(/\n/g, ' ')}
-                className="category-card-img"
-              />
-              <div className="category-card-info">
-                <div className="category-icon-circle">
-                  <CategoryIcon type={cat.icon} />
-                </div>
-                <div className="category-card-title">{cat.title}</div>
-                <div className="category-arrow-circle">
-                  <ArrowRight size={13} strokeWidth={2.5} />
-                </div>
+              <span className="nm-cat-corner-leaf" aria-hidden="true">
+                <Leaf size={14} color="#39A900" fill="#39A900" />
+              </span>
+              <div className="nm-cat-img-wrap">
+                <img
+                  src={cat.image}
+                  alt={cat.title.replace(/\n/g, ' ')}
+                  className="nm-cat-img"
+                  loading="lazy"
+                />
+              </div>
+              <div className="nm-cat-wave-footer">
+                <span className="nm-cat-card-title">{cat.title}</span>
+                <span className="nm-cat-arrow-btn">
+                  <ArrowRight size={13} strokeWidth={2.6} />
+                </span>
               </div>
             </button>
           ))}
