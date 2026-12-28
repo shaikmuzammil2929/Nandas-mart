@@ -5999,3 +5999,44 @@ html, body {
   justify-content: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
 }
+
+
+/* ============================================================
+   V12 UI: ABOUT US & SUPPORT PAGES ROYAL MAROON THEME
+   ============================================================ */
+
+.about-hero-overlay h1,
+.about-sec-head h2,
+.about-point strong,
+.subpage-top-bar h1,
+.sup-card-title,
+.sup-topic-label {
+  color: #880E1F !important;
+}
+.about-quote {
+  border-left-color: #880E1F !important;
+  background: #FDF2F2 !important;
+  color: #6D0B18 !important;
+}
+.about-pill {
+  background: #FDF2F2 !important;
+  color: #880E1F !important;
+  border-color: #f5c2c7 !important;
+}
+.subpage-back-btn {
+  background: #FDF2F2 !important;
+  color: #880E1F !important;
+}
+.sup-chat-header {
+  background: linear-gradient(135deg, #880E1F 0%, #6D0B18 100%) !important;
+}
+.sup-send-btn,
+.sup-submit-btn {
+  background: #880E1F !important;
+  color: #ffffff !important;
+}
+.sup-msg.user .sup-msg-bubble {
+  background: #FDF2F2 !important;
+  border-color: #f5c2c7 !important;
+  color: #6D0B18 !important;
+}

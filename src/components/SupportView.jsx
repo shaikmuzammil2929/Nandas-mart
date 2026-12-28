@@ -174,7 +174,7 @@ export default function SupportView({ tickets, onRaiseTicket, onBack, onOpenOrde
                 <div className="sup-bubble-text">{msg.text}</div>
                 <div className="sup-bubble-meta">
                   <span>{msg.time}</span>
-                  {msg.sender === 'user' && <CheckCheck size={13} color="#673b11" />}
+                  {msg.sender === 'user' && <CheckCheck size={13} color="#880E1F" />}
                 </div>
               </div>
             </div>
@@ -234,19 +234,19 @@ export default function SupportView({ tickets, onRaiseTicket, onBack, onOpenOrde
       {/* Query on Recent Orders */}
       <button type="button" className="sup-card" onClick={onOpenOrders}>
         <div className="sup-icon-circle brown">
-          <ShoppingBag size={20} color="#673b11" />
+          <ShoppingBag size={20} color="#880E1F" />
         </div>
         <div className="sup-card-mid">
           <div className="sup-card-title">Query on Recent Orders</div>
           <div className="sup-card-sub">Select an order and get quick support</div>
         </div>
-        <ChevronRight size={18} color="#673b11" />
+        <ChevronRight size={18} color="#880E1F" />
       </button>
 
       {/* Chat with Support (Opens Internal Chat with Admin) */}
       <div className="sup-card">
         <div className="sup-icon-circle brown">
-          <Headphones size={20} color="#673b11" />
+          <Headphones size={20} color="#880E1F" />
         </div>
         <div className="sup-card-mid">
           <div className="sup-card-title">Chat with Support</div>
@@ -276,7 +276,7 @@ export default function SupportView({ tickets, onRaiseTicket, onBack, onOpenOrde
                 setShowTicketForm(true);
               }}
             >
-              <Icon size={22} color="#673b11" />
+              <Icon size={22} color="#880E1F" />
               <span>{item.id}</span>
             </button>
           );
@@ -296,7 +296,7 @@ export default function SupportView({ tickets, onRaiseTicket, onBack, onOpenOrde
           <div className="sup-card-title">Raise a Ticket</div>
           <div className="sup-card-sub">Create a support ticket and track the status</div>
         </div>
-        <ChevronRight size={18} color="#673b11" />
+        <ChevronRight size={18} color="#880E1F" />
       </button>
 
       {showTicketForm && (
