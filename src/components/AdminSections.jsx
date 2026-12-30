@@ -655,13 +655,13 @@ export function CustomersAdmin({ items, onOpenModal, onToggleActive, onEdit, onD
             </div>
             <div className="adms-mcard-stats">
               <span className="adms-mstat">
-                <ShoppingCart size={13} color="#3b7a1e" /> <strong>{c.orders || 12} Orders</strong>
+                <ShoppingCart size={13} color="#1B8A2F" /> <strong>{c.orders || 12} Orders</strong>
               </span>
               <span className="adms-mstat">
                 <strong>{c.spent || '₹4,860'}</strong>
               </span>
               <span className="adms-mstat">
-                <Calendar size={12} color="#673b11" /> {c.lastOrder || '24 Dec 2026'}
+                <Calendar size={12} color="#880E1F" /> {c.lastOrder || '24 Dec 2026'}
               </span>
             </div>
             <div className="adms-mcard-foot">
@@ -1456,7 +1456,7 @@ export function SupportAdmin({ tickets, onResolveTicket, supportMessages, onSend
                     </td>
                     <td>
                       <strong>{t.subject}</strong>
-                      {t.answer && <div style={{ fontSize: 11.5, color: '#3b7a1e' }}>Reply: {t.answer}</div>}
+                      {t.answer && <div style={{ fontSize: 11.5, color: '#1B8A2F' }}>Reply: {t.answer}</div>}
                     </td>
                     <td><span className="adms-cat-pill">{t.category}</span></td>
                     <td>
@@ -1526,7 +1526,7 @@ export function SupportAdmin({ tickets, onResolveTicket, supportMessages, onSend
                 <div className="adms-mcard-top" style={{ justifyContent: 'space-between' }}>
                   <div>
                     <strong>{t.id} &bull; {t.customer}</strong>
-                    <div style={{ fontSize: 12, color: '#673b11' }}>{t.subject}</div>
+                    <div style={{ fontSize: 12, color: '#880E1F' }}>{t.subject}</div>
                   </div>
                   <span className={`adms-stock-pill ${t.status === 'Resolved' ? 'ok' : 'low'}`}>{t.status}</span>
                 </div>
@@ -1552,7 +1552,7 @@ export function SupportAdmin({ tickets, onResolveTicket, supportMessages, onSend
                     </button>
                   </div>
                 ) : (
-                  <div style={{ fontSize: 12, color: '#3b7a1e', fontWeight: 600 }}>Reply: {t.answer}</div>
+                  <div style={{ fontSize: 12, color: '#1B8A2F', fontWeight: 600 }}>Reply: {t.answer}</div>
                 )}
               </div>
             ))}
@@ -1644,11 +1644,11 @@ export function ReviewsAdmin({ reviews, onDeleteReview }) {
         <div className="adm-panel-card">
           <div className="adm-panel-head"><span>Ratings Trend</span><span className="adm-month-tag">Last 6 Months</span></div>
           <svg viewBox="0 0 320 110" style={{ width: '100%', height: 'auto' }}>
-            <path d="M20,82 L75,70 L130,58 L185,52 L240,42 L295,30" fill="none" stroke="#3b7a1e" strokeWidth="3" />
+            <path d="M20,82 L75,70 L130,58 L185,52 L240,42 L295,30" fill="none" stroke="#1B8A2F" strokeWidth="3" />
             {[20, 75, 130, 185, 240, 295].map((x, i) => (
               <g key={x}>
-                <circle cx={x} cy={[82, 70, 58, 52, 42, 30][i]} r="4.5" fill="#3b7a1e" stroke="#fff" strokeWidth="1.5" />
-                <text x={x} y="104" textAnchor="middle" fontSize="10" fill="#673b11">{['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i]}</text>
+                <circle cx={x} cy={[82, 70, 58, 52, 42, 30][i]} r="4.5" fill="#1B8A2F" stroke="#fff" strokeWidth="1.5" />
+                <text x={x} y="104" textAnchor="middle" fontSize="10" fill="#880E1F">{['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i]}</text>
               </g>
             ))}
           </svg>
@@ -1719,7 +1719,7 @@ export function ReviewsAdmin({ reviews, onDeleteReview }) {
               <strong>
                 {r.name} &bull; <span style={{ color: '#e69c00' }}>{'★'.repeat(r.rating)}</span>
               </strong>
-              <span style={{ fontSize: 11.5, color: '#3b7a1e', fontWeight: 700 }}>{r.product} &bull; Verified Purchase</span>
+              <span style={{ fontSize: 11.5, color: '#1B8A2F', fontWeight: 700 }}>{r.product} &bull; Verified Purchase</span>
               <span>{r.comment}</span>
             </div>
             <span className={`adms-stock-pill ${r.status === 'Pending' ? 'low' : 'ok'}`}>{r.status}</span>
@@ -1933,7 +1933,7 @@ export function StaffAdmin({ staffList, onCreateStaff, onDeleteStaff }) {
               <option>Customer Support</option>
             </select>
           </div>
-          <div className="adm-perm-title"><ShieldCheck size={14} color="#3b7a1e" /> Role-Based Permissions:</div>
+          <div className="adm-perm-title"><ShieldCheck size={14} color="#1B8A2F" /> Role-Based Permissions:</div>
           <div className="adm-perm-grid">
             {ALL_PERMS.map((p) => (
               <label key={p} className="adm-perm-chip">
@@ -2704,7 +2704,7 @@ export function OrdersAdmin({ orders = [], onCycleOrderStatus, onDeleteOrder, on
                 <td>
                   <strong>#{o.id}</strong>
                   {o.shiprocketId && (
-                    <div style={{ fontSize: 10.5, color: '#2f6915', fontWeight: 700 }}>
+                    <div style={{ fontSize: 10.5, color: '#1B8A2F', fontWeight: 700 }}>
                       Dispatch: {o.shiprocketId}
                     </div>
                   )}

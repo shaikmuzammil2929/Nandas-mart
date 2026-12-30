@@ -689,7 +689,7 @@ export default function AdminPanel({
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin menu"
             >
-              <Menu size={22} color="#673b11" />
+              <Menu size={22} color="#880E1F" />
             </button>
             <button type="button" className="adm-store-btn" onClick={onExitAdmin}>
               <ArrowLeft size={14} /> Storefront
@@ -719,7 +719,7 @@ export default function AdminPanel({
                   </p>
                 </div>
                 <label className="adm-date-pill" style={{ cursor: 'pointer' }}>
-                  <Calendar size={14} color="#673b11" />
+                  <Calendar size={14} color="#880E1F" />
                   <input
                     type="date"
                     value={selectedDate}
@@ -824,11 +824,11 @@ export default function AdminPanel({
                           <line key={y} x1="30" y1={y} x2="480" y2={y} stroke="#ebe6d8" strokeWidth="1" />
                         ))}
                         <path d={areaPath} fill="url(#admArea)" />
-                        <path d={linePath} fill="none" stroke="#3b7a1e" strokeWidth="3" />
+                        <path d={linePath} fill="none" stroke="#1B8A2F" strokeWidth="3" />
                         {chartCoords.map(([x, y], i) => (
                           <g key={i}>
-                            <circle cx={x} cy={y} r="5" fill="#3b7a1e" stroke="#fff" strokeWidth="2" />
-                            <text x={x} y="168" textAnchor="middle" fontSize="11" fill="#673b11" fontWeight="600">
+                            <circle cx={x} cy={y} r="5" fill="#1B8A2F" stroke="#fff" strokeWidth="2" />
+                            <text x={x} y="168" textAnchor="middle" fontSize="11" fill="#880E1F" fontWeight="600">
                               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]}
                             </text>
                           </g>
@@ -853,22 +853,22 @@ export default function AdminPanel({
                   <div className="adm-qa-head">Quick Actions &#9889;</div>
                   <div className="adm-qa-list">
                     <button type="button" className="adm-qa-btn" onClick={() => handleNavClick('products')}>
-                      <PlusCircle size={17} color="#3b7a1e" />
+                      <PlusCircle size={17} color="#1B8A2F" />
                       <span>Add Product</span>
                       <ChevronRight size={16} />
                     </button>
                     <button type="button" className="adm-qa-btn" onClick={() => handleNavClick('categories')}>
-                      <LayoutGrid size={17} color="#673b11" />
+                      <LayoutGrid size={17} color="#880E1F" />
                       <span>Add Category</span>
                       <ChevronRight size={16} />
                     </button>
                     <button type="button" className="adm-qa-btn" onClick={() => handleNavClick('orders')}>
-                      <ShoppingCart size={17} color="#673b11" />
+                      <ShoppingCart size={17} color="#880E1F" />
                       <span>Manage Orders</span>
                       <ChevronRight size={16} />
                     </button>
                     <button type="button" className="adm-qa-btn" onClick={() => handleNavClick('settings')}>
-                      <Settings size={17} color="#3b7a1e" />
+                      <Settings size={17} color="#1B8A2F" />
                       <span>Website Settings</span>
                       <ChevronRight size={16} />
                     </button>
@@ -895,7 +895,7 @@ export default function AdminPanel({
 
                 <div className="adm-panel-card">
                   <div className="adm-panel-head">
-                    <span><ShoppingCart size={15} color="#673b11" /> Recent Orders</span>
+                    <span><ShoppingCart size={15} color="#880E1F" /> Recent Orders</span>
                     <button type="button" onClick={() => handleNavClick('orders')}>View All &rarr;</button>
                   </div>
                   <div className="adm-rec-list">
@@ -917,7 +917,7 @@ export default function AdminPanel({
 
                 <div className="adm-panel-card">
                   <div className="adm-panel-head">
-                    <span><BarChart3 size={15} color="#673b11" /> Business Analytics</span>
+                    <span><BarChart3 size={15} color="#880E1F" /> Business Analytics</span>
                     <span className="adm-month-tag">This Month</span>
                   </div>
                   <div className="adm-ba-grid">
@@ -1200,7 +1200,7 @@ export default function AdminPanel({
                 {coupons.map((c) => (
                   <div key={c.id} className="adm-coupon-card">
                     <div className="adm-coupon-badge">
-                      <Tag size={14} color="#3b7a1e" />
+                      <Tag size={14} color="#1B8A2F" />
                       <span>{c.code}</span>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>

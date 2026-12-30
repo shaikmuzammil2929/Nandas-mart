@@ -4,7 +4,7 @@
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  background: #f6f4ea;
+  background: #F4FAF1;
   color: #880E1F;
   position: relative;
 }
@@ -20,8 +20,8 @@
 .adm-sidebar {
   width: 248px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #1f5314 0%, #153c0d 100%);
-  border-right: 1px solid #163d0e;
+  background: linear-gradient(180deg, #0A4D1A 0%, #073812 100%);
+  border-right: 1px solid #0A4D1A;
   display: flex;
   flex-direction: column;
   padding: 12px 10px;
@@ -41,7 +41,7 @@
   height: 54px;
   width: auto;
   object-fit: contain;
-  background: #fffa9c;
+  background: #E9F5E3;
   padding: 3px 8px;
   border-radius: 10px;
 }
@@ -78,8 +78,8 @@
 }
 
 .adm-nav-item.active {
-  background: #fffa9c;
-  color: #1c3a0f;
+  background: #E9F5E3;
+  color: #0A4D1A;
   font-weight: 700;
 }
 
@@ -98,10 +98,10 @@
 
 .adm-sb-footer-card {
   margin-top: 10px;
-  background: #fffa9c;
+  background: #E9F5E3;
   border-radius: 12px;
   padding: 8px;
-  border: 1px solid #e7dfaa;
+  border: 1px solid #CBE3BF;
 }
 
 .adm-sb-basket {
@@ -124,8 +124,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #fffa9c;
-  border-bottom: 2px solid #9ab34d;
+  background: #E9F5E3;
+  border-bottom: 2px solid #1B8A2F;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -152,8 +152,8 @@
   align-items: center;
   gap: 5px;
   background: #ffffff;
-  border: 1px solid #673b11;
-  color: #673b11;
+  border: 1px solid #880E1F;
+  color: #880E1F;
   font-size: 12px;
   font-weight: 700;
   padding: 6px 12px;
@@ -188,7 +188,7 @@
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #673b11;
+  color: #880E1F;
 }
 
 .adm-avatar {
@@ -217,12 +217,12 @@
 .adm-h1 {
   font-size: 22px;
   font-weight: 800;
-  color: #673b11;
+  color: #880E1F;
 }
 
 .adm-sub {
   font-size: 12px;
-  color: #7a5a3a;
+  color: #6D0B18;
 }
 
 .adm-date-pill {
@@ -230,7 +230,7 @@
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  border: 1px solid #dfd7c0;
+  border: 1px solid #CBE3BF;
   padding: 6px 12px;
   border-radius: 10px;
   font-size: 12px;
@@ -243,7 +243,7 @@
   background: transparent;
   font-family: inherit;
   font-weight: 700;
-  color: #673b11;
+  color: #880E1F;
 }
 
 /* 6 KPI Cards */
@@ -255,7 +255,7 @@
 
 .adm-kpi-card {
   background: #ffffff;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 14px;
   padding: 12px 10px;
   text-align: center;
@@ -275,13 +275,13 @@
   justify-content: center;
 }
 
-.adm-kpi-icon.green { background: #3b7a1e; }
-.adm-kpi-icon.brown { background: #673b11; }
+.adm-kpi-icon.green { background: #1B8A2F; }
+.adm-kpi-icon.brown { background: #880E1F; }
 
 .adm-kpi-lbl {
   font-size: 11px;
   font-weight: 600;
-  color: #7a5a3a;
+  color: #6D0B18;
 }
 
 .adm-kpi-val {
@@ -312,7 +312,7 @@
 .adm-qa-card,
 .adm-panel-card {
   background: #ffffff;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 16px;
   padding: 12px;
   box-shadow: 0 2px 10px rgba(78, 38, 9, 0.05);
@@ -331,7 +331,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(180deg, #754316 0%, #592e0a 100%);
+  background: linear-gradient(180deg, #880E1F 0%, #6D0B18 100%);
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -349,12 +349,12 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #673b11;
-  background: #f5f1e4;
+  color: #880E1F;
+  background: #EFF7EC;
 }
 
 .adm-tf-btn.active {
-  background: #3b7a1e;
+  background: #1B8A2F;
   color: #ffffff;
 }
 
@@ -372,7 +372,7 @@
   margin-bottom: 8px;
 }
 
-.adm-ts-lbl { font-size: 11px; color: #3b7a1e; font-weight: 700; }
+.adm-ts-lbl { font-size: 11px; color: #1B8A2F; font-weight: 700; }
 .adm-ts-val { font-size: 19px; font-weight: 800; color: #880E1F; }
 .adm-ts-sub { font-size: 10.5px; font-weight: 700; color: #2f7d12; }
 
@@ -403,14 +403,14 @@
   text-align: center;
 }
 
-.adm-growth-lbl { font-size: 12px; font-weight: 700; color: #673b11; }
-.adm-growth-val { font-size: 24px; font-weight: 800; color: #3b7a1e; }
-.adm-growth-sub { font-size: 10px; color: #7a5a3a; margin-bottom: 6px; }
+.adm-growth-lbl { font-size: 12px; font-weight: 700; color: #880E1F; }
+.adm-growth-val { font-size: 24px; font-weight: 800; color: #1B8A2F; }
+.adm-growth-sub { font-size: 10px; color: #6D0B18; margin-bottom: 6px; }
 .adm-growth-img { width: 100%; height: 52px; object-fit: cover; border-radius: 8px; }
 
 /* Quick Actions */
 .adm-qa-head {
-  background: linear-gradient(180deg, #754316 0%, #592e0a 100%);
+  background: linear-gradient(180deg, #880E1F 0%, #6D0B18 100%);
   color: #ffffff;
   font-size: 13.5px;
   font-weight: 700;
@@ -453,7 +453,7 @@
   justify-content: space-between;
   font-size: 14px;
   font-weight: 800;
-  color: #673b11;
+  color: #880E1F;
   margin-bottom: 10px;
 }
 
@@ -466,7 +466,7 @@
 .adm-panel-head button {
   font-size: 11.5px;
   font-weight: 700;
-  color: #3b7a1e;
+  color: #1B8A2F;
 }
 
 .adm-best-grid {
@@ -490,7 +490,7 @@
 }
 
 .adm-best-name { font-size: 11px; font-weight: 700; color: #880E1F; }
-.adm-best-price { font-size: 12px; font-weight: 800; color: #3b7a1e; }
+.adm-best-price { font-size: 12px; font-weight: 800; color: #1B8A2F; }
 
 .adm-rec-list {
   display: flex;
@@ -508,7 +508,7 @@
   border-bottom: 1px solid #f2ece0;
 }
 
-.adm-rec-time { font-size: 10px; color: #7a5a3a; }
+.adm-rec-time { font-size: 10px; color: #6D0B18; }
 
 .adm-st-pill {
   font-size: 10px;
@@ -521,7 +521,7 @@
 .adm-st-delivered { background: #e2f3d8; color: #255810; }
 .adm-st-out { background: #e1effc; color: #1960a6; }
 .adm-st-packing { background: #fcedd6; color: #9e5c10; }
-.adm-st-confirmed { background: #fff9c4; color: #673b11; }
+.adm-st-confirmed { background: #fff9c4; color: #880E1F; }
 .adm-st-new { background: #f3ede0; color: #880E1F; }
 
 .adm-ba-grid {
@@ -539,18 +539,18 @@
 .adm-ba-box.green { background: #eef7e3; }
 .adm-ba-box.cream { background: #fff9dc; }
 .adm-ba-val { font-size: 14px; font-weight: 800; color: #880E1F; }
-.adm-ba-lbl { font-size: 11px; color: #7a5a3a; }
+.adm-ba-lbl { font-size: 11px; color: #6D0B18; }
 
 .adm-month-tag {
   font-size: 11px;
-  background: #f5f1e4;
+  background: #EFF7EC;
   padding: 3px 9px;
   border-radius: 999px;
 }
 
 .adm-bottom-strip {
-  background: #fffa9c;
-  border: 1px solid #9ab34d;
+  background: #E9F5E3;
+  border: 1px solid #1B8A2F;
   border-radius: 14px;
   padding: 12px 16px;
   display: flex;
@@ -560,15 +560,15 @@
   gap: 10px;
 }
 
-.adm-bs-brand { font-size: 17px; color: #673b11; }
-.adm-bs-sub { font-size: 11px; color: #7a5a3a; }
+.adm-bs-brand { font-size: 17px; color: #880E1F; }
+.adm-bs-sub { font-size: 11px; color: #6D0B18; }
 .adm-bs-mid { font-size: 13px; font-weight: 700; color: #880E1F; }
 
 .adm-grow-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #3b7a1e;
+  background: #1B8A2F;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -599,7 +599,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 10px;
   background: #fcfaf3;
 }
@@ -622,7 +622,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 12px;
   background: #fcfaf3;
 }
@@ -710,7 +710,7 @@
   margin-bottom: 14px;
   padding: 10px;
   background: #faf7ed;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 12px;
 }
 
@@ -723,9 +723,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #fffa9c;
-  color: #673b11;
-  border: 1px solid #673b11;
+  background: #E9F5E3;
+  color: #880E1F;
+  border: 1px solid #880E1F;
   font-size: 12px;
   font-weight: 700;
   padding: 7px 12px;
@@ -758,8 +758,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #fffa9c;
-  color: #673b11;
+  background: #E9F5E3;
+  color: #880E1F;
   border: 1px solid rgba(103, 59, 17, 0.35);
   font-size: 11px;
   font-weight: 700;
@@ -812,15 +812,15 @@
 .adm-modal-head h2 {
   font-size: 16px;
   font-weight: 800;
-  color: #673b11;
+  color: #880E1F;
 }
 
 .adm-modal-close {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #f5f1e4;
-  color: #673b11;
+  background: #EFF7EC;
+  color: #880E1F;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -838,7 +838,7 @@
   gap: 12px;
   padding: 10px;
   background: #faf7ed;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 12px;
 }
 
@@ -857,7 +857,7 @@
   gap: 4px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #673b11;
+  color: #880E1F;
 }
 
 .adm-modal-actions {
@@ -875,7 +875,7 @@
 
 .adm-staff-form {
   background: #faf7ed;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 12px;
@@ -887,7 +887,7 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #673b11;
+  color: #880E1F;
   margin-bottom: 6px;
 }
 
@@ -902,7 +902,7 @@
   align-items: center;
   gap: 5px;
   background: #ffffff;
-  border: 1px solid #dfd7c0;
+  border: 1px solid #CBE3BF;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 11px;
@@ -918,8 +918,8 @@
 }
 
 .adm-perm-pill {
-  background: #fffa9c;
-  color: #673b11;
+  background: #E9F5E3;
+  color: #880E1F;
   font-size: 10px;
   font-weight: 700;
   padding: 2px 7px;
@@ -948,7 +948,7 @@
 
 .adm-rep-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3b7a1e 0%, #68b434 100%);
+  background: linear-gradient(90deg, #1B8A2F 0%, #68b434 100%);
   border-radius: 999px;
 }
 
@@ -959,7 +959,7 @@
   flex-wrap: wrap;
   gap: 10px;
   padding: 12px;
-  border: 1.5px dashed #3b7a1e;
+  border: 1.5px dashed #1B8A2F;
   border-radius: 12px;
   background: #f6fbef;
 }
@@ -998,9 +998,9 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #fffa9c;
-  color: #673b11;
-  border: 1px solid #673b11;
+  background: #E9F5E3;
+  color: #880E1F;
+  border: 1px solid #880E1F;
   font-size: 12px;
   font-weight: 800;
   padding: 5px 10px;
@@ -1016,7 +1016,7 @@
   margin-bottom: 12px;
   padding: 10px;
   background: #faf7ed;
-  border: 1px solid #ebe3cc;
+  border: 1px solid #D9ECD0;
   border-radius: 12px;
 }
 
@@ -1039,7 +1039,7 @@
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
-  color: #673b11;
+  color: #880E1F;
   cursor: pointer;
 }
 
@@ -1112,7 +1112,7 @@
   justify-content: center;
   flex-shrink: 0;
   background: #ffffff;
-  color: #2f6915;
+  color: #1B8A2F;
 }
 
 .adms-kpi-num { font-size: 17px; font-weight: 800; color: #1e3312; }
@@ -1149,8 +1149,8 @@
 }
 
 .adms-seg-btn.active {
-  background: #2f6915;
-  border-color: #2f6915;
+  background: #1B8A2F;
+  border-color: #1B8A2F;
   color: #ffffff;
 }
 
@@ -1193,7 +1193,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #2f6915;
+  background: #1B8A2F;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -1238,7 +1238,7 @@
 
 .adms-cat-add-card {
   background: #f6fbef;
-  border: 1.5px dashed #3b7a1e;
+  border: 1.5px dashed #1B8A2F;
   border-radius: 14px;
   padding: 18px 12px;
   display: flex;
@@ -1255,7 +1255,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #2f6915;
+  background: #1B8A2F;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1292,7 +1292,7 @@
 }
 
 .adms-switch.on .adms-switch-knob {
-  background: #3b7a1e;
+  background: #1B8A2F;
 }
 
 .adms-switch.on .adms-switch-knob::after {
@@ -1313,7 +1313,7 @@
   justify-content: center;
 }
 
-.adms-act.edit { background: #fff8d6; color: #673b11; }
+.adms-act.edit { background: #fff8d6; color: #880E1F; }
 .adms-act.copy { background: #eef4fc; color: #1d4ed8; }
 .adms-act.del { background: #fde9e8; color: #d62d26; }
 
@@ -1691,7 +1691,7 @@
 .adms-slide-badge {
   display: inline-block;
   align-self: flex-start;
-  background: #2f6915;
+  background: #1B8A2F;
   color: #ffffff;
   font-size: 10px;
   font-weight: 700;
@@ -1742,7 +1742,7 @@
 .adms-slide-dot.active {
   width: 20px;
   border-radius: 999px;
-  background: #2f6915;
+  background: #1B8A2F;
 }
 
 
@@ -1816,4 +1816,47 @@
   .adms-kpi6 {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+
+/* ============================================================
+   NANDAS MART FRONTEND COLOR MATCH FOR ADMIN PANEL
+   ============================================================ */
+
+.adm-shell {
+  background: #F4FAF1 !important;
+  color: #0A4D1A;
+}
+.adm-sidebar {
+  background: linear-gradient(180deg, #0A4D1A 0%, #073812 100%) !important;
+  border-right: 2px solid #1B8A2F !important;
+}
+.adm-nav-item.active {
+  background: #880E1F !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(136, 14, 31, 0.3);
+}
+.adm-nav-item.active svg {
+  color: #ffffff !important;
+}
+.adm-topbar {
+  background: #ffffff !important;
+  border-bottom: 2px solid #1B8A2F !important;
+}
+.adm-back-store-btn,
+.adms-btn-primary,
+.adm-btn-primary {
+  background: linear-gradient(90deg, #1B8A2F 0%, #0A5C1D 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.adm-card-head-maroon,
+.adms-badge-maroon {
+  background: #880E1F !important;
+  color: #ffffff !important;
+}
+.adm-title,
+.adms-title,
+.adm-kpi-val {
+  color: #880E1F !important;
 }
