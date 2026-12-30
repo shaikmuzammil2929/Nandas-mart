@@ -68,10 +68,7 @@ export default function App() {
   });
   const [location, setLocation] = useState(DELIVERY_LOCATIONS[0]);
   const [wishlist, setWishlist] = useState(['urea-50kg', 'dap-50kg', 'npk-50kg', 'insecticide-1l']);
-  const [cart, setCart] = useState([
-    { ...PRODUCTS[0], qty: 2 },
-    { ...PRODUCTS[1], qty: 1 },
-  ]);
+  const [cart, setCart] = useState([]);
   const [notifications, setNotifications] = useState([
     {
       id: 'notif-1',
@@ -340,6 +337,11 @@ export default function App() {
   };
 
   const handleAddToCart = (product, qty = 1) => {
+    if (!isLoggedIn) {
+      setShowAuthModal(true);
+      showToast('Please login to add items to cart');
+      return;
+    }
     setCart((prev) => {
       const existing = prev.find(
         (item) => item.id === product.id && item.weight === product.weight
@@ -698,14 +700,21 @@ export default function App() {
     <div className="app-shell">
 
       <GlobalHeader
-        cartCount={cartCount}
+        cartCount={isLoggedIn ? cartCount : 0}
         notificationCount={notifications.filter((n) => n.unread).length}
         logoSrc={siteSettings.logo}
         announcementText={siteSettings.announcementText}
         onOpenMenu={() => setModal('menu')}
         onOpenSearch={() => setModal('search')}
         onOpenNotifications={() => setModal('notifications')}
-        onOpenCart={() => setModal('cart')}
+        onOpenCart={() => {
+          if (!isLoggedIn) {
+            setShowAuthModal(true);
+            showToast('Please login to view your cart');
+            return;
+          }
+          setModal('cart');
+        }}
         onLogoClick={() => handleNavigate('home')}
       />
 
@@ -901,8 +910,8 @@ export default function App() {
 
       <BottomNav activeTab={activeTab} onChangeTab={handleNavigate} />
 
-      {/* Hanging Floating Cart Icon */}
-      {cartCount > 0 && activeTab !== 'checkout' && (
+      {/* Hanging Floating Cart Icon (only visible after login) */}
+      {isLoggedIn && cartCount > 0 && activeTab !== 'checkout' && (
         <button
           type="button"
           className={`floating-cart-btn ${cartBump ? 'bump' : ''}`}
