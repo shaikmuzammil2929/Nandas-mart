@@ -34,6 +34,7 @@ import {
   Download,
   FileSpreadsheet,
   Tag,
+  Truck,
 } from 'lucide-react';
 import {
   ALL_CATEGORIES,
@@ -66,6 +67,7 @@ const ADMIN_NAV = [
   { id: 'support', label: 'Customer Support', icon: Headphones },
   { id: 'reviews', label: 'Ratings & Reviews', icon: Star },
   { id: 'staff', label: 'Staff Management', icon: UserCog },
+  { id: 'delivery', label: 'Delivery Partners', icon: Truck },
   { id: 'settings', label: 'Website Settings', icon: Settings },
 ];
 
@@ -129,6 +131,8 @@ export default function AdminPanel({
   cateringMenu,
   onUpdateCateringMenu,
   cateringBookings,
+  deliveryUsers = [],
+  onUpdateDeliveryUsers,
   siteSettings,
   onUpdateSettings,
   onExitAdmin,
@@ -156,6 +160,12 @@ export default function AdminPanel({
   const [formSubtitle, setFormSubtitle] = useState('');
   const [formCategory, setFormCategory] = useState('Groceries');
   const [formImage, setFormImage] = useState('');
+
+  const [delivName, setDelivName] = useState('');
+  const [delivUserId, setDelivUserId] = useState('');
+  const [delivPhone, setDelivPhone] = useState('');
+  const [delivPass, setDelivPass] = useState('');
+  const [delivZone, setDelivZone] = useState('Hyderabad West');
 
   // Catering Menu form state
   const [editingCatId, setEditingCatId] = useState(null);
@@ -1079,6 +1089,131 @@ export default function AdminPanel({
                 onShowToast('Catering item deleted');
               }}
             />
+          )}
+
+          {/* Delivery Partners Management */}
+          {section === 'delivery' && (
+            <div className="adm-panel-card">
+              <div className="adm-panel-head">
+                <span><Truck size={16} /> Delivery Partners ({deliveryUsers.length})</span>
+                <a href="/delivery" style={{ fontSize: 12, fontWeight: 700, color: '#1B8A2F' }}>
+                  Open /delivery Portal &rarr;
+                </a>
+              </div>
+
+              <form
+                className="adm-crud-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!delivName.trim() || !delivUserId.trim() || !delivPass.trim()) return;
+                  const newUser = {
+                    id: `del-${Date.now()}`,
+                    name: delivName.trim(),
+                    userId: delivUserId.trim(),
+                    phone: delivPhone.trim() || '+91 98765 43210',
+                    password: delivPass.trim(),
+                    zone: delivZone.trim() || 'All Zones',
+                    active: true,
+                    createdAt: new Date().toLocaleDateString('en-IN'),
+                  };
+                  onUpdateDeliveryUsers?.([newUser, ...deliveryUsers]);
+                  setDelivName('');
+                  setDelivUserId('');
+                  setDelivPhone('');
+                  setDelivPass('');
+                  onShowToast(`Delivery Partner ${newUser.userId} created!`);
+                }}
+              >
+                <input
+                  required
+                  value={delivName}
+                  onChange={(e) => setDelivName(e.target.value)}
+                  placeholder="Partner Name (e.g. Ravi Kumar)"
+                  className="addr-input"
+                />
+                <input
+                  required
+                  value={delivUserId}
+                  onChange={(e) => setDelivUserId(e.target.value)}
+                  placeholder="Delivery User ID (e.g. DEL-101)"
+                  className="addr-input"
+                />
+                <input
+                  value={delivPhone}
+                  onChange={(e) => setDelivPhone(e.target.value)}
+                  placeholder="Phone Number (+91 ...)"
+                  className="addr-input"
+                />
+                <input
+                  required
+                  type="text"
+                  value={delivPass}
+                  onChange={(e) => setDelivPass(e.target.value)}
+                  placeholder="Login Password"
+                  className="addr-input"
+                />
+                <input
+                  value={delivZone}
+                  onChange={(e) => setDelivZone(e.target.value)}
+                  placeholder="Delivery Zone (e.g. Tellapur)"
+                  className="addr-input"
+                />
+                <button type="submit" className="adm-btn-primary" style={{ padding: '10px 14px', borderRadius: 10 }}>
+                  + Create Delivery User
+                </button>
+              </form>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 14 }}>
+                {deliveryUsers.map((u) => (
+                  <div
+                    key={u.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 12px',
+                      borderRadius: 12,
+                      border: '1px solid #D9ECD0',
+                      background: u.active !== false ? '#ffffff' : '#fef2f2',
+                      gap: 10,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#0A4D1A', fontSize: 13.5 }}>
+                        {u.name} <span style={{ color: '#880E1F' }}>({u.userId})</span>
+                      </div>
+                      <div style={{ fontSize: 12, color: '#4b5563' }}>
+                        Phone: {u.phone} &bull; Zone: {u.zone} &bull; Pass: <code>{u.password}</code>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="order-action-btn"
+                        style={{ padding: '5px 10px', fontSize: 11.5 }}
+                        onClick={() =>
+                          onUpdateDeliveryUsers?.(
+                            deliveryUsers.map((x) => (x.id === u.id ? { ...x, active: x.active === false } : x))
+                          )
+                        }
+                      >
+                        {u.active !== false ? 'Active' : 'Disabled'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onUpdateDeliveryUsers?.(deliveryUsers.filter((x) => x.id !== u.id));
+                          onShowToast('Delivery user removed');
+                        }}
+                        aria-label="Delete delivery user"
+                      >
+                        <Trash2 size={16} color="#dc2626" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {/* Staff Management /staff (image 47) */}

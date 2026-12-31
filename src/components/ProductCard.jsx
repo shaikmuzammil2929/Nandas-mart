@@ -40,6 +40,9 @@ export default function ProductCard({
           <BadgeIcon type={product.badgeType} />
           {badgeLabel}
         </span>
+        {product.addedByAdmin && (
+          <span className="nm-blink-badge">NEW</span>
+        )}
         <button
           type="button"
           className="wishlist-btn"

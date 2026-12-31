@@ -22,6 +22,7 @@ import { AVAILABLE_COUPONS } from '../data/mockData';
 
 const PAYMENT_OPTIONS = [
   { id: 'cod', name: 'Cash on Delivery (COD)' },
+  { id: 'razorpay', name: 'Razorpay Online (UPI / Cards / NetBanking)' },
   { id: 'gpay', name: 'Google Pay (UPI)' },
   { id: 'phonepe', name: 'PhonePe (UPI)' },
   { id: 'paytm', name: 'Paytm UPI' },
@@ -81,8 +82,19 @@ export default function CheckoutView({
       upi: paymentMethod,
       paymentMethod,
     };
-    const createdId = onPlaceOrder(summary);
+    const createdId = onPlaceOrder({
+      ...summary,
+      paymentCode: selectedUpi,
+      onRazorpayComplete: (finalOrderId) => {
+        setConfirmedOrder({
+          ...summary,
+          orderId: finalOrderId || fallbackOrderId,
+        });
+        document.querySelector('.main-content')?.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    });
     if (!createdId) return;
+    if (createdId === 'PENDING_RAZORPAY') return;
     setConfirmedOrder({
       ...summary,
       orderId: createdId,

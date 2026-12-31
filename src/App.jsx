@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   X,
   Check,
@@ -39,9 +39,14 @@ import ContactView from './components/ContactView';
 import AddressView from './components/AddressView';
 import SupportView from './components/SupportView';
 import AdminPanel from './components/AdminPanel';
+import DeliveryPanel from './components/DeliveryPanel';
 import CheckoutView from './components/CheckoutView';
 import CateringView, { DEFAULT_CATERING_MENU } from './components/CateringView';
-import { openRazorpayPayment } from './utils/integrations';
+import {
+  openRazorpayPayment,
+  fetchServerStore,
+  saveServerStore,
+} from './utils/integrations';
 import {
   ALL_CATEGORIES,
   AVAILABLE_COUPONS,
@@ -180,7 +185,35 @@ export default function App() {
         'If any product arrives damaged or sealed-tampered, contact Nandas Mart within 24 hours of delivery for an instant replacement or full refund within 3–5 business days.',
     };
   });
+  const [deliveryUsers, setDeliveryUsers] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nandas_mart_delivery_users');
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) && parsed.length > 0
+        ? parsed
+        : [
+            {
+              id: 'del-1',
+              name: 'Ravi Kumar',
+              userId: 'DEL-101',
+              phone: '+91 98765 11223',
+              password: 'Del@123',
+              zone: 'Tellapur',
+              active: true,
+              createdAt: '31 Dec 2026',
+            },
+          ];
+    } catch {
+      return [];
+    }
+  });
   const [profile, setProfile] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nandas_mart_profile');
+      if (saved) return JSON.parse(saved);
+    } catch {
+      // ignore
+    }
     const savedAvatar = localStorage.getItem('nandas_mart_avatar');
     return {
       name: 'Ramesh Nanda',
@@ -189,6 +222,12 @@ export default function App() {
       avatar: savedAvatar || '/images/logo.png',
     };
   });
+  const lastRemoteSyncRef = useRef(0);
+  const [isDeliveryMode, setIsDeliveryMode] = useState(
+    () =>
+      window.location.pathname.toLowerCase().startsWith('/delivery') ||
+      window.location.hash === '#delivery'
+  );
   const [modal, setModal] = useState(null);
   const [activeOrderModal, setActiveOrderModal] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -261,6 +300,7 @@ export default function App() {
     } catch {
       // ignore
     }
+    syncStoreNow({ tickets: next });
     return newId;
   };
 
@@ -639,8 +679,77 @@ export default function App() {
       localStorage.setItem('nandas_mart_v5_orders', JSON.stringify(orders));
       localStorage.setItem('nandas_mart_customers', JSON.stringify(customers));
       localStorage.setItem('nandas_mart_payments', JSON.stringify(payments));
+      localStorage.setItem('nandas_mart_delivery_users', JSON.stringify(deliveryUsers));
+      localStorage.setItem('nandas_mart_profile', JSON.stringify(profile));
     } catch { /* ignore */ }
-  }, [products, categories, orders, customers, payments]);
+  }, [products, categories, orders, customers, payments, deliveryUsers, profile]);
+
+  const syncStoreNow = (overrides = {}) => {
+    saveServerStore({
+      products,
+      categories,
+      orders,
+      customers,
+      payments,
+      tickets,
+      reviews,
+      siteSettings,
+      deliveryUsers,
+      ...overrides,
+    });
+  };
+
+  useEffect(() => {
+    let mounted = true;
+    const pullStore = async () => {
+      const remote = await fetchServerStore();
+      if (!mounted || !remote) return;
+      if (remote.updatedAt && remote.updatedAt <= lastRemoteSyncRef.current) return;
+      if (remote.updatedAt) lastRemoteSyncRef.current = remote.updatedAt;
+      if (Array.isArray(remote.products) && remote.products.length) setProducts(remote.products);
+      if (Array.isArray(remote.categories) && remote.categories.length) setCategories(remote.categories);
+      if (Array.isArray(remote.orders)) setOrders(remote.orders);
+      if (Array.isArray(remote.customers)) setCustomers(remote.customers);
+      if (Array.isArray(remote.payments)) setPayments(remote.payments);
+      if (Array.isArray(remote.tickets)) setTickets(remote.tickets);
+      if (Array.isArray(remote.reviews) && remote.reviews.length) setReviews(remote.reviews);
+      if (Array.isArray(remote.deliveryUsers)) setDeliveryUsers(remote.deliveryUsers);
+      if (remote.siteSettings) setSiteSettings((prev) => ({ ...prev, ...remote.siteSettings }));
+    };
+    pullStore();
+    const timer = setInterval(pullStore, 3500);
+    return () => {
+      mounted = false;
+      clearInterval(timer);
+    };
+  }, []);
+
+  if (isDeliveryMode) {
+    return (
+      <>
+        <DeliveryPanel
+          orders={orders}
+          deliveryUsers={deliveryUsers}
+          onUpdateOrderStatus={(orderId, newStatus, partner) => {
+            const nextOrders = orders.map((o) =>
+              o.id === orderId
+                ? { ...o, status: newStatus, deliveryPartner: partner?.name || o.deliveryPartner }
+                : o
+            );
+            setOrders(nextOrders);
+            syncStoreNow({ orders: nextOrders });
+            showToast(`Order #${orderId} marked as ${newStatus}`);
+          }}
+          onExitDelivery={() => {
+            setIsDeliveryMode(false);
+            window.history.replaceState(null, '', '/');
+          }}
+          onShowToast={showToast}
+        />
+        {toast && <div className="toast-banner">{toast}</div>}
+      </>
+    );
+  }
 
   if (isAdminMode) {
     return (
@@ -648,22 +757,48 @@ export default function App() {
         <AdminPanel
           initialSection={initialAdminSection}
           products={products}
-          onUpdateProducts={setProducts}
+          onUpdateProducts={(next) => {
+            setProducts(next);
+            syncStoreNow({ products: next });
+          }}
           categories={categories}
-          onUpdateCategories={setCategories}
+          onUpdateCategories={(next) => {
+            setCategories(next);
+            syncStoreNow({ categories: next });
+          }}
           orders={orders}
-          onUpdateOrders={setOrders}
+          onUpdateOrders={(next) => {
+            setOrders(next);
+            syncStoreNow({ orders: next });
+          }}
           customers={customers}
-          onUpdateCustomers={setCustomers}
+          onUpdateCustomers={(next) => {
+            setCustomers(next);
+            syncStoreNow({ customers: next });
+          }}
           payments={payments}
           reviews={reviews}
           tickets={tickets}
-          onResolveTicket={handleResolveTicket}
+          onResolveTicket={(id, ans) => {
+            handleResolveTicket(id, ans);
+            const nextTickets = tickets.map((t) =>
+              t.id === id ? { ...t, status: 'Resolved', answer: ans } : t
+            );
+            syncStoreNow({ tickets: nextTickets });
+          }}
           cateringMenu={cateringMenu}
           onUpdateCateringMenu={setCateringMenu}
           cateringBookings={cateringBookings}
+          deliveryUsers={deliveryUsers}
+          onUpdateDeliveryUsers={(next) => {
+            setDeliveryUsers(next);
+            syncStoreNow({ deliveryUsers: next });
+          }}
           siteSettings={siteSettings}
-          onUpdateSettings={handleUpdateSettings}
+          onUpdateSettings={(next) => {
+            handleUpdateSettings(next);
+            syncStoreNow({ siteSettings: next });
+          }}
           onExitAdmin={() => {
             setIsAdminMode(false);
             window.history.replaceState(null, '', '/');
@@ -884,18 +1019,37 @@ export default function App() {
                 }}
                 onAddMoreItems={() => handleNavigate('shop')}
                 onManageAddresses={() => handleNavigate('addresses')}
-                onPlaceOrder={({ totalPayable, paymentMethod }) => {
+                onPlaceOrder={({ totalPayable, paymentMethod, paymentCode, onRazorpayComplete }) => {
                   if (!isLoggedIn) {
                     setReturnTabAfterLogin('checkout');
                     setShowAuthModal(true);
                     showToast('Please login to place your order');
                     return null;
                   }
+                  if (paymentCode === 'razorpay') {
+                    openRazorpayPayment({
+                      amount: totalPayable,
+                      customerName: profile.name,
+                      customerEmail: profile.email,
+                      customerPhone: profile.phone,
+                      description: `Nandas Mart Order (${cart.length} items)`,
+                      onSuccess: (rzpRes) => {
+                        const orderId = commitOrderAfterPayment(cart, totalPayable, rzpRes);
+                        setCart([]);
+                        syncStoreNow();
+                        showToast(`Payment successful! Order #${orderId} confirmed.`);
+                        onRazorpayComplete?.(orderId);
+                      },
+                      onFailure: (msg) => showToast(msg || 'Payment cancelled'),
+                    });
+                    return 'PENDING_RAZORPAY';
+                  }
                   const orderId = commitOrderAfterPayment(cart, totalPayable, {
                     payment_id: `NM-PAY-${Date.now().toString().slice(-6)}`,
                     method: paymentMethod || 'COD / UPI',
                   });
                   setCart([]);
+                  syncStoreNow();
                   showToast(`Order #${orderId} placed successfully!`);
                   return orderId;
                 }}
