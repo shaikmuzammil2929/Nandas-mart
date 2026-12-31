@@ -41,7 +41,6 @@ import SupportView from './components/SupportView';
 import AdminPanel from './components/AdminPanel';
 import DeliveryPanel from './components/DeliveryPanel';
 import CheckoutView from './components/CheckoutView';
-import CateringView, { DEFAULT_CATERING_MENU } from './components/CateringView';
 import {
   openRazorpayPayment,
   fetchServerStore,
@@ -144,8 +143,6 @@ export default function App() {
   });
   const [addresses, setAddresses] = useState(SAVED_ADDRESSES);
   const [defaultAddressId, setDefaultAddressId] = useState(SAVED_ADDRESSES[0]?.id || 'addr-1');
-  const [cateringMenu, setCateringMenu] = useState(DEFAULT_CATERING_MENU);
-  const [cateringBookings, setCateringBookings] = useState([]);
   const [tickets, setTickets] = useState(() => {
     try {
       const saved = localStorage.getItem('nandas_mart_tickets');
@@ -786,9 +783,6 @@ export default function App() {
             );
             syncStoreNow({ tickets: nextTickets });
           }}
-          cateringMenu={cateringMenu}
-          onUpdateCateringMenu={setCateringMenu}
-          cateringBookings={cateringBookings}
           deliveryUsers={deliveryUsers}
           onUpdateDeliveryUsers={(next) => {
             setDeliveryUsers(next);
@@ -890,15 +884,6 @@ export default function App() {
                 onSelectCategory={handleSelectCategory}
                 onOpenSearch={() => setModal('search')}
                 onOpenPolicy={(policyId) => setModal(policyId)}
-              />
-            )}
-
-            {activeTab === 'catering' && (
-              <CateringView
-                cateringMenu={cateringMenu}
-                onBookCatering={handleBookCatering}
-                onBack={() => handleNavigate('home')}
-                onShowToast={showToast}
               />
             )}
 

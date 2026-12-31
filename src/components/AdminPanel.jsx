@@ -46,7 +46,6 @@ import {
   ProductsAdmin,
   CustomersAdmin,
   PaymentsAdmin,
-  CateringAdmin,
   SupportAdmin,
   ReviewsAdmin,
   StaffAdmin,
@@ -63,7 +62,6 @@ const ADMIN_NAV = [
   { id: 'customers', label: 'Customers', icon: Users },
   { id: 'payments', label: 'Payments & Transactions', icon: CreditCard },
   { id: 'offers', label: 'Offers & Coupons', icon: BadgePercent },
-  { id: 'catering', label: 'Catering Management', icon: UtensilsCrossed },
   { id: 'support', label: 'Customer Support', icon: Headphones },
   { id: 'reviews', label: 'Ratings & Reviews', icon: Star },
   { id: 'staff', label: 'Staff Management', icon: UserCog },
@@ -1069,26 +1067,6 @@ export default function AdminPanel({
           {/* Payments & Transactions (image 40 & 41) */}
           {section === 'payments' && (
             <PaymentsAdmin items={payments} onExportCsv={handleDownloadExcel} />
-          )}
-
-          {/* Catering Management (image 42 & 43) */}
-          {section === 'catering' && (
-            <CateringAdmin
-              cateringMenu={cateringMenu}
-              bookings={cateringBookings}
-              onAddMenu={(m) => {
-                onUpdateCateringMenu([{ id: `cm-${Date.now()}`, image: '/images/catering-bg.png', ...m }, ...cateringMenu]);
-                onShowToast('Catering menu item added!');
-              }}
-              onEditMenu={(m) => {
-                onUpdateCateringMenu(cateringMenu.map((x) => (x.id === m.id ? { ...x, ...m } : x)));
-                onShowToast('Catering menu updated!');
-              }}
-              onDeleteMenu={(id) => {
-                onUpdateCateringMenu(cateringMenu.filter((x) => x.id !== id));
-                onShowToast('Catering item deleted');
-              }}
-            />
           )}
 
           {/* Delivery Partners Management */}
