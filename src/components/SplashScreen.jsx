@@ -9,7 +9,12 @@ export default function SplashScreen({ fadingOut }) {
         <img
           src="/images/splash-screen.png"
           alt="Nandas Mart — Agri Products | Soil & Plant Health | Farm Solutions"
-          className="splash-full-img"
+          className="splash-full-img splash-img-mobile"
+        />
+        <img
+          src="/images/splash-desktop.png"
+          alt="Nandas Mart — Agri Products | Soil & Plant Health | Farm Solutions"
+          className="splash-full-img splash-img-desktop"
         />
         <div className="splash-bottom-overlay">
           <div className="splash-dots" aria-hidden="true">

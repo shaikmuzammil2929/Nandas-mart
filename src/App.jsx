@@ -835,9 +835,15 @@ export default function App() {
         notificationCount={notifications.filter((n) => n.unread).length}
         logoSrc={siteSettings.logo}
         announcementText={siteSettings.announcementText}
+        location={location}
+        activeTab={activeTab}
+        selectedCategory={selectedCategory}
         onOpenMenu={() => setModal('menu')}
         onOpenSearch={() => setModal('search')}
         onOpenNotifications={() => setModal('notifications')}
+        onOpenLocation={() => setModal('location')}
+        onNavigate={handleNavigate}
+        onSelectCategory={handleSelectCategory}
         onOpenCart={() => {
           if (!isLoggedIn) {
             setShowAuthModal(true);
