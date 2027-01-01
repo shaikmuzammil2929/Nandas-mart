@@ -7190,3 +7190,162 @@ html, body {
   color: #0A4D1A;
   font-weight: 700;
 }
+
+
+/* ============================================================
+   V19: DELIVERY PROFILE PAGE (image copy 47, no Total Earnings)
+   ============================================================ */
+
+.nm-dx-prof-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nm-dx-prof-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.nm-dx-cam-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1B8A2F;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nm-dx-prof-name {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0A4D1A;
+}
+.nm-dx-exec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #E9F5E3;
+  color: #0A4D1A;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.nm-dx-id-row {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+.nm-dx-prof-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.nm-dx-pstat {
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.nm-dx-pstat.green { background: #EEF8EB; }
+.nm-dx-pstat.amber { background: #FFF8E1; }
+.nm-dx-pstat span { font-size: 11px; font-weight: 600; color: #374151; }
+.nm-dx-pstat strong { font-size: 18px; font-weight: 800; color: #0A4D1A; }
+.nm-dx-prof-sec-title {
+  margin: 2px 0 -4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0A4D1A;
+}
+.nm-dx-info-card,
+.nm-dx-menu-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.nm-dx-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 12.5px;
+}
+.nm-dx-info-row:last-child { border-bottom: none; }
+.nm-dx-info-lbl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b5563;
+  font-weight: 500;
+}
+.nm-dx-info-row strong {
+  color: #111827;
+  font-weight: 700;
+}
+.nm-dx-menu-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  background: #ffffff;
+  text-align: left;
+}
+.nm-dx-menu-row:last-child { border-bottom: none; }
+.nm-dx-menu-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #E9F5E3;
+  color: #1B8A2F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nm-dx-menu-txt {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+.nm-dx-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #DCFCE7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.nm-dx-logout-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: #FDF2F2;
+  border: 1.5px solid #f5c2c7;
+  color: #880E1F;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
