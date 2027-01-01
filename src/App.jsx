@@ -543,17 +543,19 @@ export default function App() {
     };
     setOrders((prev) => [newOrder, ...prev]);
 
+    const payMethod = rzpRes?.method || 'Cash on Delivery (COD)';
+    const isCod = payMethod.toLowerCase().includes('cod');
     const newPayment = {
       id: `pay-${Date.now()}`,
       txnId: payId,
       customer: profile.name || 'Customer',
       amount: totalPayable,
-      method: 'COD / UPI',
-      status: 'Paid',
+      method: payMethod,
+      status: isCod ? 'Pending COD' : 'Paid',
       date: nowStr,
       title: `TXN ${payId} • ₹${totalPayable}`,
-      subtitle: `COD / UPI • Paid • #${orderId}`,
-      image: itemsList[0]?.image || '/images/prod-brown-rice.jpg',
+      subtitle: `${payMethod} • ${isCod ? 'COD' : 'Paid'} • #${orderId}`,
+      image: itemsList[0]?.image || '/images/prod-urea.png',
     };
     setPayments((prev) => [newPayment, ...prev]);
 
@@ -1011,7 +1013,7 @@ export default function App() {
                     showToast('Please login to place your order');
                     return null;
                   }
-                  if (paymentCode === 'razorpay') {
+                  if (paymentCode !== 'cod') {
                     openRazorpayPayment({
                       amount: totalPayable,
                       customerName: profile.name,
@@ -1019,7 +1021,10 @@ export default function App() {
                       customerPhone: profile.phone,
                       description: `Nandas Mart Order (${cart.length} items)`,
                       onSuccess: (rzpRes) => {
-                        const orderId = commitOrderAfterPayment(cart, totalPayable, rzpRes);
+                        const orderId = commitOrderAfterPayment(cart, totalPayable, {
+                          ...rzpRes,
+                          method: paymentMethod || rzpRes?.method || 'Razorpay Online',
+                        });
                         setCart([]);
                         syncStoreNow();
                         showToast(`Payment successful! Order #${orderId} confirmed.`);
