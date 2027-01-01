@@ -552,26 +552,26 @@ export default function DeliveryPanel({
               </div>
             </div>
 
-                        {/* Personal Information */}
-                        <h4 className="nm-dx-prof-sec-title">Personal Information</h4>
-                        <div className="nm-dx-info-card">
-                          <div className="nm-dx-info-row">
-                            <span className="nm-dx-info-lbl"><User size={15} color="#1B8A2F" /> Full Name</span>
-                            <strong>{loggedInPartner.name}</strong>
-                          </div>
-                          <div className="nm-dx-info-row">
-                            <span className="nm-dx-info-lbl"><Phone size={15} color="#1B8A2F" /> Mobile Number</span>
-                            <strong>{loggedInPartner.phone}</strong>
-                          </div>
-                          <div className="nm-dx-info-row">
-                            <span className="nm-dx-info-lbl"><ShieldCheck size={15} color="#1B8A2F" /> Partner ID</span>
-                            <strong>{loggedInPartner.userId}</strong>
-                          </div>
-                          <div className="nm-dx-info-row">
-                            <span className="nm-dx-info-lbl"><MapPin size={15} color="#1B8A2F" /> Location</span>
-                            <strong>{loggedInPartner.zone || 'Hyderabad West'}</strong>
-                          </div>
-                        </div>
+            {/* Personal Information */}
+            <h4 className="nm-dx-prof-sec-title">Personal Information</h4>
+            <div className="nm-dx-info-card">
+              <div className="nm-dx-info-row">
+                <span className="nm-dx-info-lbl"><User size={15} color="#1B8A2F" /> Full Name</span>
+                <strong>{loggedInPartner.name}</strong>
+              </div>
+              <div className="nm-dx-info-row">
+                <span className="nm-dx-info-lbl"><Phone size={15} color="#1B8A2F" /> Mobile Number</span>
+                <strong>{loggedInPartner.phone}</strong>
+              </div>
+              <div className="nm-dx-info-row">
+                <span className="nm-dx-info-lbl"><ShieldCheck size={15} color="#1B8A2F" /> Partner ID</span>
+                <strong>{loggedInPartner.userId}</strong>
+              </div>
+              <div className="nm-dx-info-row">
+                <span className="nm-dx-info-lbl"><MapPin size={15} color="#1B8A2F" /> Location</span>
+                <strong>{loggedInPartner.zone || 'Hyderabad West'}</strong>
+              </div>
+            </div>
 
                         {/* Menu List (WITHOUT Earnings & Payouts) */}
                         <div className="nm-dx-menu-card">
@@ -603,49 +603,49 @@ export default function DeliveryPanel({
                             </button>
                         </div>
 
-                        <button type="button" className="nm-dx-logout-btn" onClick={handleLogout}>
-                          <LogOut size={17} />
-                          <span>Logout</span>
-                        </button>
-                    </div>
+            <button type="button" className="nm-dx-logout-btn" onClick={handleLogout}>
+              <LogOut size={17} />
+              <span>Logout</span>
+            </button>
+          </div>
         )}
-                  </main>
+      </main>
 
-                  {/* Dark-Green Bottom Navigation Bar matching image copy 45 & 46 */}
-                  <nav className="nm-dx-bottom-nav" aria-label="Delivery Navigation">
-                    <button
-                      type="button"
-                      className={`nm-dx-nav-item ${activeTab === 'home' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('home')}
-                    >
-                      <Home size={20} />
-                      <span>Home</span>
-                    </button>
-                    <button
-                      type="button"
-                      className={`nm-dx-nav-item ${activeTab === 'deliveries' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('deliveries')}
-                    >
-                      <Bike size={20} />
-                      <span>My Deliveries</span>
-                    </button>
-                    <button
-                      type="button"
-                      className={`nm-dx-nav-item ${activeTab === 'history' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('history')}
-                    >
-                      <History size={20} />
-                      <span>History</span>
-                    </button>
-                    <button
-                      type="button"
-                      className={`nm-dx-nav-item ${activeTab === 'profile' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('profile')}
-                    >
-                      <User size={20} />
-                      <span>Profile</span>
-                    </button>
-                  </nav>
-                </div>
-                );
+      {/* Dark-Green Bottom Navigation Bar matching image copy 45 & 46 */}
+      <nav className="nm-dx-bottom-nav" aria-label="Delivery Navigation">
+        <button
+          type="button"
+          className={`nm-dx-nav-item ${activeTab === 'home' ? 'active' : ''}`}
+          onClick={() => setActiveTab('home')}
+        >
+          <Home size={20} />
+          <span>Home</span>
+        </button>
+        <button
+          type="button"
+          className={`nm-dx-nav-item ${activeTab === 'deliveries' ? 'active' : ''}`}
+          onClick={() => setActiveTab('deliveries')}
+        >
+          <Bike size={20} />
+          <span>My Deliveries</span>
+        </button>
+        <button
+          type="button"
+          className={`nm-dx-nav-item ${activeTab === 'history' ? 'active' : ''}`}
+          onClick={() => setActiveTab('history')}
+        >
+          <History size={20} />
+          <span>History</span>
+        </button>
+        <button
+          type="button"
+          className={`nm-dx-nav-item ${activeTab === 'profile' ? 'active' : ''}`}
+          onClick={() => setActiveTab('profile')}
+        >
+          <User size={20} />
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  );
 }
