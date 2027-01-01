@@ -109,11 +109,11 @@ export default function App() {
   });
   const [orders, setOrders] = useState(() => {
     try {
-      const saved = localStorage.getItem('nandas_mart_v5_orders');
+      const saved = localStorage.getItem('nandas_mart_v6_orders');
       const parsed = saved ? JSON.parse(saved) : null;
-      return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ORDERS;
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      return INITIAL_ORDERS;
+      return [];
     }
   });
   const [customers, setCustomers] = useState(() => {
@@ -541,40 +541,23 @@ export default function App() {
       actionLabel: 'Order Details',
       actionIcon: 'clock',
     };
-    setOrders((prev) => [newOrder, ...prev]);
-
-    const payMethod = rzpRes?.method || 'Cash on Delivery (COD)';
-    const isCod = payMethod.toLowerCase().includes('cod');
-    const newPayment = {
-      id: `pay-${Date.now()}`,
-      txnId: payId,
-      customer: profile.name || 'Customer',
-      amount: totalPayable,
-      method: payMethod,
-      status: isCod ? 'Pending COD' : 'Paid',
-      date: nowStr,
-      title: `TXN ${payId} • ₹${totalPayable}`,
-      subtitle: `${payMethod} • ${isCod ? 'COD' : 'Paid'} • #${orderId}`,
-      image: itemsList[0]?.image || '/images/prod-urea.png',
-    };
-    setPayments((prev) => [newPayment, ...prev]);
-
-    setCustomers((prev) => {
-      const idx = prev.findIndex((c) => c.phone === profile.phone || c.email === profile.email);
-      if (idx >= 0) {
-        const copy = [...prev];
-        const prevOrders = Number(copy[idx].orders || 0) + 1;
-        const prevSpent = Number(String(copy[idx].spent || '0').replace(/[^0-9.]/g, '')) || 0;
-        copy[idx] = {
-          ...copy[idx],
-          orders: prevOrders,
-          spent: `₹${(prevSpent + totalPayable).toLocaleString('en-IN')}`,
-          type: prevOrders >= 3 ? 'Loyal' : 'Returning',
-          lastOrder: nowStr,
-        };
-        return copy;
-      }
-      return [
+    const nextOrders = [newOrder, ...orders];
+    const nextPayments = [newPayment, ...payments];
+    let nextCustomers;
+    const idx = customers.findIndex((c) => c.phone === profile.phone || c.email === profile.email);
+    if (idx >= 0) {
+      nextCustomers = [...customers];
+      const prevOrders = Number(nextCustomers[idx].orders || 0) + 1;
+      const prevSpent = Number(String(nextCustomers[idx].spent || '0').replace(/[^0-9.]/g, '')) || 0;
+      nextCustomers[idx] = {
+        ...nextCustomers[idx],
+        orders: prevOrders,
+        spent: `₹${(prevSpent + totalPayable).toLocaleString('en-IN')}`,
+        type: prevOrders >= 3 ? 'Loyal' : 'Returning',
+        lastOrder: nowStr,
+      };
+    } else {
+      nextCustomers = [
         {
           id: `cust-${Date.now()}`,
           title: profile.name || 'Customer',
@@ -587,9 +570,19 @@ export default function App() {
           active: true,
           image: profile.avatar || '/images/logo.png',
         },
-        ...prev,
+        ...customers,
       ];
-    });
+    }
+
+    setOrders(nextOrders);
+    setPayments(nextPayments);
+    setCustomers(nextCustomers);
+    try {
+      localStorage.setItem('nandas_mart_v6_orders', JSON.stringify(nextOrders));
+      localStorage.setItem('nandas_mart_payments', JSON.stringify(nextPayments));
+      localStorage.setItem('nandas_mart_customers', JSON.stringify(nextCustomers));
+    } catch { /* ignore */ }
+    syncStoreNow({ orders: nextOrders, payments: nextPayments, customers: nextCustomers });
     return orderId;
   };
 
@@ -675,7 +668,7 @@ export default function App() {
     try {
       localStorage.setItem('nandas_mart_v5_products', JSON.stringify(products));
       localStorage.setItem('nandas_mart_v5_categories', JSON.stringify(categories));
-      localStorage.setItem('nandas_mart_v5_orders', JSON.stringify(orders));
+      localStorage.setItem('nandas_mart_v6_orders', JSON.stringify(orders));
       localStorage.setItem('nandas_mart_customers', JSON.stringify(customers));
       localStorage.setItem('nandas_mart_payments', JSON.stringify(payments));
       localStorage.setItem('nandas_mart_delivery_users', JSON.stringify(deliveryUsers));
@@ -717,9 +710,23 @@ export default function App() {
     };
     pullStore();
     const timer = setInterval(pullStore, 3500);
+    const onStorageSync = (e) => {
+      if (!e.key || !e.newValue) return;
+      try {
+        if (e.key === 'nandas_mart_v6_orders') setOrders(JSON.parse(e.newValue));
+        if (e.key === 'nandas_mart_v5_products') setProducts(JSON.parse(e.newValue));
+        if (e.key === 'nandas_mart_v5_categories') setCategories(JSON.parse(e.newValue));
+        if (e.key === 'nandas_mart_customers') setCustomers(JSON.parse(e.newValue));
+        if (e.key === 'nandas_mart_payments') setPayments(JSON.parse(e.newValue));
+        if (e.key === 'nandas_mart_tickets') setTickets(JSON.parse(e.newValue));
+        if (e.key === 'nandas_mart_delivery_users') setDeliveryUsers(JSON.parse(e.newValue));
+      } catch { /* ignore */ }
+    };
+    window.addEventListener('storage', onStorageSync);
     return () => {
       mounted = false;
       clearInterval(timer);
+      window.removeEventListener('storage', onStorageSync);
     };
   }, []);
 
