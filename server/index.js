@@ -92,15 +92,19 @@ app.post('/api/store', (req, res) => {
 // Delivery Partner Authentication (validates against deliveryUsers created in Admin Panel)
 app.post('/api/delivery/login', (req, res) => {
   const { userId, password } = req.body || {};
+  const uid = String(userId || '').trim();
+  const uidDigits = uid.replace(/\D/g, '').slice(-10);
+  const pw = String(password || '').trim();
   const store = readStore();
   const users = Array.isArray(store.deliveryUsers) ? store.deliveryUsers : [];
-  const found = users.find(
-    (u) =>
-      u.active !== false &&
-      (String(u.userId).toLowerCase() === String(userId || '').trim().toLowerCase() ||
-        String(u.phone).replace(/\D/g, '') === String(userId || '').replace(/\D/g, '')) &&
-      String(u.password) === String(password || '')
-  );
+  const found = users.find((u) => {
+    if (u.active === false) return false;
+    const uPhoneDigits = String(u.phone || '').replace(/\D/g, '').slice(-10);
+    const idMatch = String(u.userId || '').trim().toLowerCase() === uid.toLowerCase();
+    const phoneMatch = uidDigits.length >= 10 && uPhoneDigits === uidDigits;
+    const passMatch = String(u.password || '').trim() === pw;
+    return (idMatch || phoneMatch) && passMatch;
+  });
   if (!found) {
     return res.status(401).json({ ok: false, error: 'Invalid Delivery Partner ID or Password' });
   }

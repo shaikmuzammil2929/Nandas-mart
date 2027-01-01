@@ -1119,7 +1119,11 @@ export default function AdminPanel({
                     active: true,
                     createdAt: new Date().toLocaleDateString('en-IN'),
                   };
-                  onUpdateDeliveryUsers?.([newUser, ...deliveryUsers]);
+                  const nextUsers = [newUser, ...deliveryUsers];
+                  try {
+                    localStorage.setItem('nandas_mart_delivery_users', JSON.stringify(nextUsers));
+                  } catch { /* ignore */ }
+                  onUpdateDeliveryUsers?.(nextUsers);
                   setDelivName('');
                   setDelivUserId('');
                   setDelivPhone('');

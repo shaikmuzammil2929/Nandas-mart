@@ -61,13 +61,27 @@ export default function DeliveryPanel({
     }
 
     if (!matched) {
-      matched = deliveryUsers.find(
-        (u) =>
-          u.active !== false &&
-          (String(u.userId).toLowerCase() === uid.toLowerCase() ||
-            String(u.phone || '').replace(/\D/g, '') === uid.replace(/\D/g, '')) &&
-          String(u.password) === String(pw)
-      );
+      let allUsers = Array.isArray(deliveryUsers) ? deliveryUsers : [];
+      try {
+        const stored = JSON.parse(localStorage.getItem('nandas_mart_delivery_users') || '[]');
+        if (Array.isArray(stored) && stored.length > 0) {
+          const map = new Map();
+          [...stored, ...allUsers].forEach((u) => { if (u?.id) map.set(u.id, u); });
+          allUsers = Array.from(map.values());
+        }
+      } catch {
+        // ignore
+      }
+      const uidDigits = uid.replace(/\D/g, '').slice(-10);
+      matched = allUsers.find((u) => {
+        if (u.active === false) return false;
+        const uPhoneDigits = String(u.phone || '').replace(/\D/g, '').slice(-10);
+        const uIdMatch = String(u.userId || '').trim().toLowerCase() === uid.toLowerCase();
+        const phoneMatch = uidDigits.length >= 10 && uPhoneDigits === uidDigits;
+        const exactPhoneMatch = String(u.phone || '').trim() === uid;
+        const passMatch = String(u.password || '').trim() === String(pw).trim();
+        return (uIdMatch || phoneMatch || exactPhoneMatch) && passMatch;
+      });
     }
 
     if (!matched) {
