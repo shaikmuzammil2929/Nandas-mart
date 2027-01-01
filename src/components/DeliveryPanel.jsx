@@ -25,6 +25,7 @@ import {
   HelpCircle,
   Info,
   Camera,
+  Pencil,
 } from 'lucide-react';
 import { API_BASE } from '../utils/integrations';
 
@@ -49,6 +50,10 @@ export default function DeliveryPanel({
   const [statusFilter, setStatusFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [loginError, setLoginError] = useState('');
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [editName, setEditName] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+  const [editZone, setEditZone] = useState('');
 
   const handlePartnerLogin = async (e) => {
     e.preventDefault();
@@ -284,26 +289,33 @@ export default function DeliveryPanel({
 
   return (
     <div className="nm-dx-shell">
-      {/* Curved Dark-Green Delivery Executive Header matching image copy 45 & 46 */}
+      {/* Curved Dark-Green Delivery Executive Header on ALL pages matching image copy 45, 46, 47 */}
       <header className="nm-dx-header">
+        <img src="/images/delivery-scooter-hero.png" alt="" className="nm-dx-header-bg-art" aria-hidden="true" />
+        <div className="nm-dx-header-grad" aria-hidden="true" />
         <div className="nm-dx-head-top">
           <div className="nm-dx-brand">
             <div className="nm-dx-logo-box">
               <img src="/images/logo.png" alt="Nandas Mart" />
             </div>
             <div>
-              <h1>
-                {activeTab === 'deliveries'
-                  ? 'My Deliveries'
-                  : activeTab === 'profile'
-                    ? 'My Profile'
-                    : 'Delivery Executive Panel'}
-              </h1>
-              <p>
-                {activeTab === 'profile'
-                  ? 'Manage your account, details and preferences.'
-                  : 'Nandas Mart Delivery Partner'}
-              </p>
+              {activeTab === 'home' ? (
+                <>
+                  <h1>Delivery Executive Panel</h1>
+                  <p>Nandas Mart Delivery Partner</p>
+                </>
+              ) : (
+                <>
+                  <p style={{ color: '#dcfce7', fontSize: 12, fontWeight: 600, margin: 0 }}>Delivery Executive</p>
+                  <h1 className="nm-dx-gold-title">
+                    {activeTab === 'deliveries'
+                      ? 'My Deliveries'
+                      : activeTab === 'history'
+                        ? 'Delivery History'
+                        : 'My Profile'}
+                  </h1>
+                </>
+              )}
             </div>
           </div>
 
@@ -318,7 +330,7 @@ export default function DeliveryPanel({
           </div>
         </div>
 
-        {activeTab === 'home' && (
+        {activeTab === 'home' ? (
           <div className="nm-dx-hero-row">
             <div className="nm-dx-avatar">
               <User size={24} color="#0A4D1A" />
@@ -333,7 +345,14 @@ export default function DeliveryPanel({
                 <MapPin size={12} /> {loggedInPartner.zone || 'Hyderabad West'}
               </div>
             </div>
-            <img src="/images/orders-hero.png" alt="" className="nm-dx-scooter-art" />
+          </div>
+        ) : (
+          <div className="nm-dx-subhero-note">
+            {activeTab === 'profile'
+              ? 'Manage your account, details and preferences.'
+              : activeTab === 'history'
+                ? 'Review your completed & delivered orders.'
+                : 'View, pick up and complete active customer deliveries.'}
           </div>
         )}
       </header>
@@ -455,7 +474,21 @@ export default function DeliveryPanel({
                   </span>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <h3 className="nm-dx-prof-name">{loggedInPartner.name}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                    <h3 className="nm-dx-prof-name">{loggedInPartner.name}</h3>
+                    <button
+                      type="button"
+                      className="nm-dx-edit-pill"
+                      onClick={() => {
+                        setEditName(loggedInPartner.name || '');
+                        setEditPhone(loggedInPartner.phone || '');
+                        setEditZone(loggedInPartner.zone || '');
+                        setEditingProfile((p) => !p);
+                      }}
+                    >
+                      <Pencil size={11} /> Edit Profile
+                    </button>
+                  </div>
                   <span className="nm-dx-exec-pill">
                     <Bike size={12} /> Delivery Executive
                   </span>
@@ -476,6 +509,33 @@ export default function DeliveryPanel({
               </div>
 
               {/* 2-Column Stats (Total Deliveries & My Rating — Total Earnings removed as requested) */}
+              {editingProfile && (
+                <form
+                  style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: '8px 0' }}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const updated = {
+                      ...loggedInPartner,
+                      name: editName.trim() || loggedInPartner.name,
+                      phone: editPhone.trim() || loggedInPartner.phone,
+                      zone: editZone.trim() || loggedInPartner.zone,
+                    };
+                    setLoggedInPartner(updated);
+                    try {
+                      localStorage.setItem('nandas_mart_delivery_session', JSON.stringify(updated));
+                    } catch { /* ignore */ }
+                    setEditingProfile(false);
+                    onShowToast?.('Profile updated!');
+                  }}
+                >
+                  <input className="addr-input" value={editName} onChange={(e) => setEditName(e.target.value)} placeholder="Full Name" />
+                  <input className="addr-input" value={editPhone} onChange={(e) => setEditPhone(e.target.value)} placeholder="Mobile Number" />
+                  <input className="addr-input" value={editZone} onChange={(e) => setEditZone(e.target.value)} placeholder="Delivery Zone" />
+                  <button type="submit" className="nm-dx-act-btn delivered" style={{ borderRadius: 10 }}>
+                    Save Changes
+                  </button>
+                </form>
+              )}
               <div className="nm-dx-prof-stats">
                 <div className="nm-dx-pstat green">
                   <Bike size={19} color="#1B8A2F" />

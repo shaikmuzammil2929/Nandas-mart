@@ -7349,3 +7349,61 @@ html, body {
   justify-content: center;
   gap: 8px;
 }
+
+
+/* ============================================================
+   V20: DELIVERY PANEL HERO SCOOTER & EDIT PROFILE PILL (45/46/47)
+   ============================================================ */
+
+.nm-dx-header {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.nm-dx-header-bg-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+}
+.nm-dx-header-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #073812 0%, rgba(10, 77, 26, 0.92) 48%, rgba(27, 138, 47, 0.12) 85%);
+  z-index: 1;
+  pointer-events: none;
+}
+.nm-dx-head-top,
+.nm-dx-hero-row,
+.nm-dx-subhero-note {
+  position: relative;
+  z-index: 2;
+}
+.nm-dx-gold-title {
+  color: #E2F87B !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+}
+.nm-dx-subhero-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #dcfce7;
+  max-width: 65%;
+}
+.nm-dx-edit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #E9F5E3;
+  color: #0A4D1A;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
