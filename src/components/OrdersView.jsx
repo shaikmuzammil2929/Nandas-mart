@@ -109,7 +109,16 @@ export default function OrdersView({ orders, onOrderAction }) {
 
       {/* Orders List */}
       <div className="orders-list">
-        {visibleOrders.map((order) => (
+        {visibleOrders.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '32px 16px', background: '#fff', borderRadius: 16, border: '1px solid #D9ECD0' }}>
+            <Package size={32} color="#1B8A2F" style={{ margin: '0 auto 8px' }} />
+            <div style={{ fontWeight: 700, color: '#0A4D1A', fontSize: 14 }}>No orders placed yet</div>
+            <div style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>
+              Orders you place from Shop &amp; Checkout will appear here.
+            </div>
+          </div>
+        ) : (
+          visibleOrders.map((order) => (
           <div key={order.id} className="order-card">
             <img src={order.mainImage} alt={order.id} className="order-main-img" />
 
@@ -147,7 +156,8 @@ export default function OrdersView({ orders, onOrderAction }) {
               </button>
             </div>
           </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );

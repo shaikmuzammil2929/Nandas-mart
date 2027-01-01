@@ -156,8 +156,13 @@ export default function AdminPanel({
   const [editingId, setEditingId] = useState(null);
   const [formTitle, setFormTitle] = useState('');
   const [formSubtitle, setFormSubtitle] = useState('');
-  const [formCategory, setFormCategory] = useState('Groceries');
+  const [formCategory, setFormCategory] = useState(categories[0]?.id || 'fertilizers');
   const [formImage, setFormImage] = useState('');
+  const [formPrice, setFormPrice] = useState('');
+  const [formMrp, setFormMrp] = useState('');
+  const [formWeight, setFormWeight] = useState('');
+  const [formStock, setFormStock] = useState('');
+  const [formActive, setFormActive] = useState(true);
 
   const [delivName, setDelivName] = useState('');
   const [delivUserId, setDelivUserId] = useState('');
@@ -239,8 +244,13 @@ export default function AdminPanel({
     setEditingId(null);
     setFormTitle('');
     setFormSubtitle('');
-    setFormCategory('Groceries');
+    setFormCategory(categories[0]?.id || 'fertilizers');
     setFormImage('/images/prod-urea.png');
+    setFormPrice('');
+    setFormMrp('');
+    setFormWeight('');
+    setFormStock('');
+    setFormActive(true);
     setCrudModalOpen(true);
   };
 
@@ -266,9 +276,14 @@ export default function AdminPanel({
     if (!formTitle.trim()) return;
 
     if (section === 'products' && onUpdateProducts) {
-      const priceMatch = formSubtitle.match(/(\d+)/);
-      const parsedPrice = priceMatch ? Number(priceMatch[1]) : 180;
-      const parsedWeight = formSubtitle.includes('•') ? formSubtitle.split('•')[0].trim() : '500 g';
+      const numPrice = Number(formPrice);
+      const numMrp = Number(formMrp) || numPrice;
+      const numStock = formStock === '' ? 0 : Number(formStock);
+      if (!numPrice || numPrice <= 0) {
+        onShowToast('Please enter a valid Price');
+        return;
+      }
+      const discPct = numMrp > numPrice ? Math.round(((numMrp - numPrice) / numMrp) * 100) : 0;
       if (editingId) {
         onUpdateProducts(
           products.map((p) =>
@@ -276,8 +291,12 @@ export default function AdminPanel({
               ? {
                   ...p,
                   name: formTitle.trim(),
-                  price: parsedPrice,
-                  weight: parsedWeight,
+                  price: numPrice,
+                  mrp: numMrp,
+                  discount: discPct > 0 ? `${discPct}% OFF` : '',
+                  weight: formWeight.trim() || p.weight,
+                  stock: numStock,
+                  active: formActive,
                   category: formCategory,
                   image: formImage || p.image,
                 }
@@ -289,14 +308,15 @@ export default function AdminPanel({
         const newProd = {
           id: `prod-${Date.now()}`,
           name: formTitle.trim(),
-          weight: parsedWeight,
-          price: parsedPrice,
-          mrp: Math.round(parsedPrice * 1.15),
-          discount: '15% OFF',
-          category: formCategory.toLowerCase(),
+          weight: formWeight.trim() || '1 Unit',
+          price: numPrice,
+          mrp: numMrp,
+          discount: discPct > 0 ? `${discPct}% OFF` : '',
+          stock: numStock,
+          category: formCategory,
           featured: true,
           addedByAdmin: true,
-          active: true,
+          active: formActive,
           image: formImage || '/images/prod-urea.png',
         };
         onUpdateProducts([newProd, ...products]);
@@ -402,10 +422,15 @@ export default function AdminPanel({
 
   const handleEditItem = (item) => {
     setEditingId(item.id);
-    setFormTitle(item.title);
-    setFormSubtitle(item.subtitle);
-    setFormCategory(item.category || 'Groceries');
+    setFormTitle(item.name || item.title || '');
+    setFormSubtitle(item.subtitle || '');
+    setFormCategory(item.category || categories[0]?.id || 'fertilizers');
     setFormImage(item.image || '/images/prod-urea.png');
+    setFormPrice(item.price != null ? String(item.price) : '');
+    setFormMrp(item.mrp != null ? String(item.mrp) : '');
+    setFormWeight(item.weight || '');
+    setFormStock(item.stock != null ? String(item.stock) : '20');
+    setFormActive(item.active !== false);
     setCrudModalOpen(true);
   };
 
@@ -1472,23 +1497,96 @@ export default function AdminPanel({
                   onChange={(e) => setFormCategory(e.target.value)}
                   className="addr-input"
                 >
-                  {ALL_CATEGORIES.map((c) => (
-                    <option key={c.id} value={c.title.replace(/\n/g, ' ')}>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
                       {c.title.replace(/\n/g, ' ')}
                     </option>
                   ))}
                 </select>
               </label>
 
-              <label className="adm-modal-lbl">
-                <span>Details / Price / Weight / Status</span>
-                <input
-                  value={formSubtitle}
-                  onChange={(e) => setFormSubtitle(e.target.value)}
-                  placeholder="e.g. 1 kg • ₹180 • In Stock"
-                  className="addr-input"
-                />
-              </label>
+              {section === 'products' ? (
+                <>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <label className="adm-modal-lbl">
+                      <span>Selling Price (₹)</span>
+                      <input
+                        required
+                        type="number"
+                        min="1"
+                        value={formPrice}
+                        onChange={(e) => setFormPrice(e.target.value)}
+                        placeholder="e.g. 450"
+                        className="addr-input"
+                      />
+                    </label>
+                    <label className="adm-modal-lbl">
+                      <span>MRP (₹)</span>
+                      <input
+                        type="number"
+                        min="1"
+                        value={formMrp}
+                        onChange={(e) => setFormMrp(e.target.value)}
+                        placeholder="e.g. 500"
+                        className="addr-input"
+                      />
+                    </label>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <label className="adm-modal-lbl">
+                      <span>Weight / Pack Size</span>
+                      <input
+                        required
+                        value={formWeight}
+                        onChange={(e) => setFormWeight(e.target.value)}
+                        placeholder="e.g. 50 Kg / 1 Ltr"
+                        className="addr-input"
+                      />
+                    </label>
+                    <label className="adm-modal-lbl">
+                      <span>In Stock Qty</span>
+                      <input
+                        required
+                        type="number"
+                        min="0"
+                        value={formStock}
+                        onChange={(e) => setFormStock(e.target.value)}
+                        placeholder="e.g. 50"
+                        className="addr-input"
+                      />
+                    </label>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 2px' }}>
+                    <span style={{ fontSize: 12.5, fontWeight: 700, color: '#0A4D1A' }}>Product Status</span>
+                    <button
+                      type="button"
+                      onClick={() => setFormActive((prev) => !prev)}
+                      style={{
+                        padding: '6px 14px',
+                        borderRadius: 999,
+                        fontSize: 12,
+                        fontWeight: 700,
+                        background: formActive ? '#1B8A2F' : '#880E1F',
+                        color: '#ffffff',
+                      }}
+                    >
+                      {formActive ? 'Active (Visible)' : 'Inactive (Hidden)'}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <label className="adm-modal-lbl">
+                  <span>Details / Subtitle</span>
+                  <input
+                    value={formSubtitle}
+                    onChange={(e) => setFormSubtitle(e.target.value)}
+                    placeholder="Enter description or subtitle..."
+                    className="addr-input"
+                  />
+                </label>
+              )}
 
               <div className="adm-modal-actions">
                 <button
