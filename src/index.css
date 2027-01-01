@@ -6319,3 +6319,160 @@ html, body {
   background: #1B8A2F;
   color: #ffffff;
 }
+
+
+/* ============================================================
+   V14: RESPONSIVE DESKTOP VIEW (min-width: 768px & 1100px)
+   ============================================================ */
+
+@media (min-width: 768px) {
+  body {
+    background: #eaf3e5;
+  }
+  .app-shell {
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 0 40px rgba(10, 77, 26, 0.14);
+  }
+  .app-shell-login {
+    max-width: 440px !important;
+    height: 92dvh !important;
+    margin: 4dvh auto !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: 0 20px 50px rgba(10, 77, 26, 0.22) !important;
+  }
+  .app-shell-login .nm-login-screen {
+    height: 100% !important;
+  }
+
+  /* Splash centered cleanly on desktop without stretching */
+  .splash-screen {
+    background: linear-gradient(135deg, #0A4D1A 0%, #1B8A2F 100%) !important;
+  }
+  .splash-frame {
+    max-width: 460px !important;
+    height: 94dvh !important;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .splash-full-img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Header & Bottom Nav on Desktop */
+  .global-header-inner {
+    padding: 8px 28px 4px !important;
+  }
+  .gh-logo-img {
+    height: 54px !important;
+  }
+  .bottom-nav-wrap {
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+  }
+  .bottom-nav {
+    justify-content: center !important;
+    gap: 48px !important;
+  }
+
+  /* Hero Banner on Desktop */
+  .hero-banner {
+    min-height: 290px !important;
+    padding: 28px 48px 40px !important;
+  }
+  .hero-content {
+    max-width: 55% !important;
+    width: 55% !important;
+  }
+  .hero-title-green,
+  .hero-title-dark,
+  .hero-title-red {
+    font-size: 32px !important;
+  }
+  .hero-mini-badge {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+  .hero-cta {
+    padding: 10px 24px !important;
+    font-size: 14.5px !important;
+  }
+
+  /* Grids on Desktop */
+  .section-block {
+    margin: 10px 24px !important;
+    padding: 16px 20px !important;
+  }
+  .quick-cat-grid {
+    gap: 14px !important;
+  }
+  .nm-home-cat-bar {
+    font-size: 12px !important;
+    min-height: 34px !important;
+  }
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 16px !important;
+  }
+  .nm-cat-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 18px !important;
+    padding: 18px 24px !important;
+  }
+  .nm-shop-cat-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 12px !important;
+    padding: 0 24px 14px !important;
+  }
+  .nm-shop-hero {
+    margin: 12px 24px !important;
+    min-height: 200px !important;
+    padding: 24px 36px !important;
+  }
+  .nm-cat-hero {
+    min-height: 220px !important;
+    padding: 24px 40px !important;
+  }
+  .nm-cat-hero-title {
+    font-size: 32px !important;
+  }
+  .smart-farming-banner {
+    margin: 10px 24px !important;
+    min-height: 120px !important;
+  }
+  .sf-right-img {
+    width: 280px !important;
+    height: 120px !important;
+  }
+  .sf-title {
+    font-size: 21px !important;
+  }
+
+  /* Checkout, Orders, Account, About, Support centered comfortably on Desktop */
+  .co-page,
+  .orders-list,
+  .orders-tabs,
+  .stats-grid,
+  .account-menu-card,
+  .about-page,
+  .sup-page {
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Footer 5-column layout on Desktop */
+  .hf-grid {
+    grid-template-columns: 1.4fr 1.2fr 0.9fr 1.2fr 0.8fr !important;
+    gap: 24px !important;
+    padding: 28px 32px !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  .nm-cat-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
