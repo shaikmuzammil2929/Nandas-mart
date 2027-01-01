@@ -6705,3 +6705,39 @@ html, body {
     height: 82px !important;
   }
 }
+
+
+/* ============================================================
+   V16 FIX: SPLASH SCREEN TRUE FULL-SCREEN 100VW (OVERRIDE LEGACY 480PX)
+   ============================================================ */
+
+.splash-screen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 99999 !important;
+  background: #ffffff !important;
+}
+.splash-frame {
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.splash-full-img {
+  width: 100vw !important;
+  height: 100dvh !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
