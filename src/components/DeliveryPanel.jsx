@@ -637,31 +637,18 @@ export default function DeliveryPanel({
             </div>
 
             {profileModal === 'documents' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="nm-dx-docs-list">
                 {documents.map((doc) => (
-                  <div
-                    key={doc.id}
-                    style={{
-                      padding: 12,
-                      borderRadius: 12,
-                      border: '1px solid #D9ECD0',
-                      background: '#F7FBF4',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 10,
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 13.5, color: '#0A4D1A' }}>{doc.title}</div>
-                      <div style={{ fontSize: 12, color: '#374151' }}>No: {doc.docNo}</div>
-                      <div style={{ fontSize: 11, color: '#6b7280' }}>{doc.uploadedAt}</div>
+                  <div key={doc.id} className="nm-dx-doc-row">
+                    <div className="nm-dx-doc-info">
+                      <div className="nm-dx-doc-title">{doc.title}</div>
+                      <div className="nm-dx-doc-sub">No: {doc.docNo} &bull; {doc.uploadedAt}</div>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+                    <div className="nm-dx-doc-right">
                       <span className="nm-dx-verified-pill">
-                        <CheckCircle2 size={12} /> {doc.status}
+                        <CheckCircle2 size={11} /> {doc.status}
                       </span>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#880E1F', cursor: 'pointer' }}>
+                      <label className="nm-dx-doc-upload">
                         Update File
                         <input
                           type="file"
