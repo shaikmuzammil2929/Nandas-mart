@@ -54,6 +54,18 @@ export default function DeliveryPanel({
   const [editName, setEditName] = useState('');
   const [editPhone, setEditPhone] = useState('');
   const [editZone, setEditZone] = useState('');
+  const [profileModal, setProfileModal] = useState(null);
+  const [appSettings, setAppSettings] = useState({
+    soundAlerts: true,
+    gpsTracking: true,
+    autoRefresh: true,
+  });
+  const [documents, setDocuments] = useState([
+    { id: 'doc-aadhaar', title: 'Aadhaar Card', docNo: 'XXXX-XXXX-4829', status: 'Verified', uploadedAt: 'Verified by Admin' },
+    { id: 'doc-dl', title: 'Driving License (2-Wheeler)', docNo: 'TS09-2021-0048219', status: 'Verified', uploadedAt: 'Valid till 2031' },
+    { id: 'doc-rc', title: 'Vehicle Registration (RC)', docNo: 'TS09-EV-7741', status: 'Verified', uploadedAt: 'Green Scooter' },
+    { id: 'doc-pan', title: 'PAN Card', docNo: 'ABCDE1234F', status: 'Verified', uploadedAt: 'KYC Approved' },
+  ]);
 
   const handlePartnerLogin = async (e) => {
     e.preventDefault();
@@ -299,8 +311,6 @@ export default function DeliveryPanel({
               <img src="/images/logo.png" alt="Nandas Mart" />
             </div>
             <div>
-              <h1>{activeTab === 'deliveries' ? 'My Deliveries' : 'Delivery Executive Panel'}</h1>
-              <p>Nandas Mart Delivery Partner</p>
               {activeTab === 'home' ? (
                 <>
                   <h1>Delivery Executive Panel</h1>
@@ -308,7 +318,6 @@ export default function DeliveryPanel({
                 </>
               ) : (
                 <>
-                  <p style={{ color: '#dcfce7', fontSize: 12, fontWeight: 600, margin: 0 }}>Delivery Executive</p>
                   <h1 className="nm-dx-gold-title">
                     {activeTab === 'deliveries'
                       ? 'My Deliveries'
@@ -573,35 +582,35 @@ export default function DeliveryPanel({
               </div>
             </div>
 
-                        {/* Menu List (WITHOUT Earnings & Payouts) */}
-                        <div className="nm-dx-menu-card">
-                          <button type="button" className="nm-dx-menu-row" onClick={() => onShowToast?.('All KYC documents verified!')}>
-                            <span className="nm-dx-menu-ic"><FileText size={16} /></span>
-                            <span className="nm-dx-menu-txt">My Documents</span>
-                            <span className="nm-dx-verified-pill"><CheckCircle2 size={12} /> Verified</span>
-                            <ChevronRight size={16} color="#9ca3af" />
-                          </button>
-                            <button type="button" className="nm-dx-menu-row" onClick={() => onShowToast?.('Notifications are enabled')}>
-                              <span className="nm-dx-menu-ic"><Bell size={16} /></span>
-                              <span className="nm-dx-menu-txt">Notifications</span>
-                              <ChevronRight size={16} color="#9ca3af" />
-                            </button>
-                            <button type="button" className="nm-dx-menu-row" onClick={() => onShowToast?.('App Settings up to date')}>
-                              <span className="nm-dx-menu-ic"><Settings size={16} /></span>
-                              <span className="nm-dx-menu-txt">App Settings</span>
-                              <ChevronRight size={16} color="#9ca3af" />
-                            </button>
-                            <button type="button" className="nm-dx-menu-row" onClick={() => onShowToast?.('Support: +91 98765 43210')}>
-                              <span className="nm-dx-menu-ic"><HelpCircle size={16} /></span>
-                              <span className="nm-dx-menu-txt">Help &amp; Support</span>
-                              <ChevronRight size={16} color="#9ca3af" />
-                            </button>
-                            <button type="button" className="nm-dx-menu-row" onClick={onExitDelivery}>
-                              <span className="nm-dx-menu-ic"><Info size={16} /></span>
-                              <span className="nm-dx-menu-txt">About Nandas Mart (Storefront)</span>
-                              <ChevronRight size={16} color="#9ca3af" />
-                            </button>
-                        </div>
+            {/* Menu List (All Working Modals) */}
+            <div className="nm-dx-menu-card">
+              <button type="button" className="nm-dx-menu-row" onClick={() => setProfileModal('documents')}>
+                <span className="nm-dx-menu-ic"><FileText size={16} /></span>
+                <span className="nm-dx-menu-txt">My Documents</span>
+                <span className="nm-dx-verified-pill"><CheckCircle2 size={12} /> Verified</span>
+                <ChevronRight size={16} color="#9ca3af" />
+              </button>
+              <button type="button" className="nm-dx-menu-row" onClick={() => setProfileModal('notifications')}>
+                <span className="nm-dx-menu-ic"><Bell size={16} /></span>
+                <span className="nm-dx-menu-txt">Notifications</span>
+                <ChevronRight size={16} color="#9ca3af" />
+              </button>
+              <button type="button" className="nm-dx-menu-row" onClick={() => setProfileModal('settings')}>
+                <span className="nm-dx-menu-ic"><Settings size={16} /></span>
+                <span className="nm-dx-menu-txt">App Settings</span>
+                <ChevronRight size={16} color="#9ca3af" />
+              </button>
+              <button type="button" className="nm-dx-menu-row" onClick={() => setProfileModal('support')}>
+                <span className="nm-dx-menu-ic"><HelpCircle size={16} /></span>
+                <span className="nm-dx-menu-txt">Help &amp; Support</span>
+                <ChevronRight size={16} color="#9ca3af" />
+              </button>
+              <button type="button" className="nm-dx-menu-row" onClick={onExitDelivery}>
+                <span className="nm-dx-menu-ic"><Info size={16} /></span>
+                <span className="nm-dx-menu-txt">About Nandas Mart (Storefront)</span>
+                <ChevronRight size={16} color="#9ca3af" />
+              </button>
+            </div>
 
             <button type="button" className="nm-dx-logout-btn" onClick={handleLogout}>
               <LogOut size={17} />
@@ -610,6 +619,142 @@ export default function DeliveryPanel({
           </div>
         )}
       </main>
+
+      {/* Working Profile Modals (Documents, Notifications, Settings, Support) */}
+      {profileModal && (
+        <div className="modal-backdrop" onClick={() => setProfileModal(null)}>
+          <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">
+                {profileModal === 'documents' && 'My Required Documents (KYC)'}
+                {profileModal === 'notifications' && 'Delivery Notifications'}
+                {profileModal === 'settings' && 'App Settings'}
+                {profileModal === 'support' && 'Partner Help & Support'}
+              </div>
+              <button type="button" onClick={() => setProfileModal(null)} style={{ fontWeight: 700, color: '#880E1F' }}>
+                Close
+              </button>
+            </div>
+
+            {profileModal === 'documents' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {documents.map((doc) => (
+                  <div
+                    key={doc.id}
+                    style={{
+                      padding: 12,
+                      borderRadius: 12,
+                      border: '1px solid #D9ECD0',
+                      background: '#F7FBF4',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 10,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 13.5, color: '#0A4D1A' }}>{doc.title}</div>
+                      <div style={{ fontSize: 12, color: '#374151' }}>No: {doc.docNo}</div>
+                      <div style={{ fontSize: 11, color: '#6b7280' }}>{doc.uploadedAt}</div>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+                      <span className="nm-dx-verified-pill">
+                        <CheckCircle2 size={12} /> {doc.status}
+                      </span>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: '#880E1F', cursor: 'pointer' }}>
+                        Update File
+                        <input
+                          type="file"
+                          accept="image/*,.pdf"
+                          style={{ display: 'none' }}
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (!f) return;
+                            setDocuments((prev) =>
+                              prev.map((d) =>
+                                d.id === doc.id ? { ...d, uploadedAt: `Updated: ${f.name}`, status: 'Verified' } : d
+                              )
+                            );
+                            onShowToast?.(`${doc.title} updated!`);
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {profileModal === 'notifications' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ padding: 12, borderRadius: 12, background: '#E9F5E3', fontSize: 13 }}>
+                  <strong>Active Pickups:</strong> {toPickUpCount} order(s) waiting for pickup.
+                </div>
+                <div style={{ padding: 12, borderRadius: 12, background: '#FDF2F2', fontSize: 13 }}>
+                  <strong>In Transit:</strong> {transitCount} order(s) currently out for delivery.
+                </div>
+              </div>
+            )}
+
+            {profileModal === 'settings' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {[
+                  { key: 'soundAlerts', label: 'New Order Sound Alerts' },
+                  { key: 'gpsTracking', label: 'Live GPS Location Sharing' },
+                  { key: 'autoRefresh', label: 'Auto-Refresh Deliveries (3.5s)' },
+                ].map((opt) => (
+                  <div
+                    key={opt.key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 12px',
+                      borderRadius: 12,
+                      border: '1px solid #e5e7eb',
+                    }}
+                  >
+                    <span style={{ fontSize: 13, fontWeight: 600 }}>{opt.label}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAppSettings((prev) => ({ ...prev, [opt.key]: !prev[opt.key] }))
+                      }
+                      style={{
+                        padding: '5px 12px',
+                        borderRadius: 999,
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        background: appSettings[opt.key] ? '#1B8A2F' : '#9ca3af',
+                        color: '#ffffff',
+                      }}
+                    >
+                      {appSettings[opt.key] ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {profileModal === 'support' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
+                <div style={{ padding: 12, borderRadius: 12, background: '#F7FBF4', border: '1px solid #D9ECD0' }}>
+                  <div><strong>Nandas Mart Dispatch Desk</strong></div>
+                  <div style={{ marginTop: 4 }}>Phone: <a href="tel:+919876543210" style={{ color: '#1B8A2F', fontWeight: 700 }}>+91 98765 43210</a></div>
+                  <div>Email: support@nandasmart.in</div>
+                </div>
+                <a
+                  href="tel:+919876543210"
+                  className="nm-dx-act-btn delivered"
+                  style={{ textAlign: 'center', textDecoration: 'none', padding: '10px' }}
+                >
+                  Call Dispatch Support
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Dark-Green Bottom Navigation Bar matching image copy 45 & 46 */}
       <nav className="nm-dx-bottom-nav" aria-label="Delivery Navigation">
